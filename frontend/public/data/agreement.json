@@ -1,0 +1,32 @@
+{
+  "n_cases": 15,
+  "fields": [
+    {
+      "field": "judge_label",
+      "n": 15,
+      "agree_pct": 100.0,
+      "kappa": 1.0
+    },
+    {
+      "field": "temporal_relation",
+      "n": 15,
+      "agree_pct": 100.0,
+      "kappa": 1.0
+    },
+    {
+      "field": "conflict_type",
+      "n": 15,
+      "agree_pct": 100.0,
+      "kappa": 1.0
+    },
+    {
+      "field": "final_action",
+      "n": 15,
+      "agree_pct": 100.0,
+      "kappa": 1.0
+    }
+  ],
+  "source": "experiments/agreement_2026-11-29/report.txt",
+  "min_kappa_threshold": 0.6,
+  "notes": "15-case double-label slice; full test freeze still needs remaining cases."
+}

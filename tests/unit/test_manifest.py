@@ -66,9 +66,7 @@ def test_manifest_records_what_identifies_the_run(tmp_path: Path) -> None:
 
 def test_a_dirty_tree_is_flagged_because_the_sha_alone_would_mislead(tmp_path: Path) -> None:
     repo = make_repo(tmp_path)
-    (repo / "prompts" / "judge" / "v1.txt").write_text(
-        "edited after the commit", newline="\n"
-    )
+    (repo / "prompts" / "judge" / "v1.txt").write_text("edited after the commit", newline="\n")
     assert build(repo).git.dirty is True
 
 
@@ -152,9 +150,7 @@ def test_differences_name_what_changed_since_the_original_run(tmp_path: Path) ->
     saved = build(repo)
     assert mf.differences(saved, build(repo)) == []
     (repo / "prompts" / "judge" / "v1.txt").write_text("a changed prompt", newline="\n")
-    (repo / "datasets" / "dev" / "a.json").write_text(
-        '{"case_id": "a", "x": 1}\n', newline="\n"
-    )
+    (repo / "datasets" / "dev" / "a.json").write_text('{"case_id": "a", "x": 1}\n', newline="\n")
     changed = build(repo, model="gpt-4o-mini")
     reasons = "\n".join(mf.differences(saved, changed))
     assert "prompts.judge/v1.txt" in reasons

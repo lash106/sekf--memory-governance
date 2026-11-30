@@ -250,18 +250,17 @@ async def main() -> None:
 
     elapsed = time.perf_counter() - started
     council_summary = summarize_partial(council_rows)
-    systems = {
-        name: summarize_partial(rows) for name, rows in storage_rows.items()
-    }
+    systems = {name: summarize_partial(rows) for name, rows in storage_rows.items()}
     systems["proposed_council"] = council_summary
     systems["single_judge"] = None
     systems["generic_ensemble"] = None
 
     promising = (
-        stop_reason == "completed" or stop_reason.startswith("time_budget")
-    ) and council_summary["n"] >= MIN_CASES and council_summary[
-        "error_rate"
-    ] <= MAX_ERROR_RATE and council_summary["final_action_macro_f1"] >= MIN_MACRO_F1
+        (stop_reason == "completed" or stop_reason.startswith("time_budget"))
+        and council_summary["n"] >= MIN_CASES
+        and council_summary["error_rate"] <= MAX_ERROR_RATE
+        and council_summary["final_action_macro_f1"] >= MIN_MACRO_F1
+    )
 
     # Soft: time budget with decent F1 still counts as provisional.
     if (

@@ -47,6 +47,7 @@ from run_dev_pilot import (  # noqa: E402
 from sekf.baselines import DirectStorageBaseline, LatestWriteWinsBaseline, StaticRagBaseline  # noqa: E402
 from sekf.judge.fake import FakeJudge  # noqa: E402
 
+
 def load_json_cases(root: Path) -> list[dict[str, Any]]:
     cases: list[dict[str, Any]] = []
     for path in sorted(root.rglob("*.json")):
@@ -246,9 +247,9 @@ async def main() -> None:
     print("regenerating offline FakeJudge pilot on datasets/test …", flush=True)
     test_summary, test_per_case = await regenerate_test_pilot()
     if OFFLINE_TEST_SUMMARY.is_file():
-        test_summary["offline_eval_ref"] = str(
-            OFFLINE_TEST_SUMMARY.relative_to(ROOT)
-        ).replace("\\", "/")
+        test_summary["offline_eval_ref"] = str(OFFLINE_TEST_SUMMARY.relative_to(ROOT)).replace(
+            "\\", "/"
+        )
 
     live_summary = json.loads((LIVE_PROBE / "summary.json").read_text(encoding="utf-8"))
     live_rows = [

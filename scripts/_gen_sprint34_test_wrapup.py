@@ -1269,7 +1269,16 @@ def build_sai_chetan() -> list[tuple[Path, dict]]:
                 "Empty/malformed candidate: INVALID_INPUT, ESCALATE_FOR_REVIEW.",
                 [],
                 {
-                    **cand(ns, "unknown", "unknown", "UNKNOWN_MALFORMED", "???", source="corrupt-extractor", conf=0.05, valid_from=None),
+                    **cand(
+                        ns,
+                        "unknown",
+                        "unknown",
+                        "UNKNOWN_MALFORMED",
+                        "???",
+                        source="corrupt-extractor",
+                        conf=0.05,
+                        valid_from=None,
+                    ),
                     "metadata": {"malformed": True},
                 },
                 [evid(ns, "e1", "n/a")],
@@ -1558,12 +1567,7 @@ def write_all(cases: list[tuple[Path, dict]]) -> int:
 
 
 def main() -> None:
-    cases = (
-        build_krishna()
-        + build_mahalakshmi()
-        + build_sai_chetan()
-        + build_shailen()
-    )
+    cases = build_krishna() + build_mahalakshmi() + build_sai_chetan() + build_shailen()
     n = write_all(cases)
     by: dict[str, int] = {}
     for path, _ in cases:

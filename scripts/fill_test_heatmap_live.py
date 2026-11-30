@@ -170,9 +170,7 @@ async def main() -> None:
     provider = OpenAICompatibleProvider.from_env()
     judge = LLMJudge(provider)
     pacer = RequestPacer(rpm, calls_per_case)
-    exp_dir = (
-        EXPERIMENTS / f"live_test_groq_{datetime.now(UTC).date().isoformat()}"
-    )
+    exp_dir = EXPERIMENTS / f"live_test_groq_{datetime.now(UTC).date().isoformat()}"
 
     started = time.perf_counter()
     deadline = started + budget_s
@@ -201,9 +199,11 @@ async def main() -> None:
     )
 
     def build_and_publish(reason: str) -> dict[str, Any]:
-        use_live_council = bool(council_rows) and (
-            sum(1 for r in council_rows if r.get("error")) / max(len(council_rows), 1)
-        ) <= MAX_ERROR_RATE
+        use_live_council = (
+            bool(council_rows)
+            and (sum(1 for r in council_rows if r.get("error")) / max(len(council_rows), 1))
+            <= MAX_ERROR_RATE
+        )
         merged = list(storage_rows)
         if use_live_council:
             merged.extend(council_rows)
@@ -335,7 +335,9 @@ async def main() -> None:
                         break
             if do_council:
                 fresh_c = [
-                    r for r in council_rows if r["case_id"] not in {p["case_id"] for p in prior_council}
+                    r
+                    for r in council_rows
+                    if r["case_id"] not in {p["case_id"] for p in prior_council}
                 ]
                 if len(fresh_c) >= MIN_CASES:
                     err = sum(1 for r in fresh_c if r.get("error")) / len(fresh_c)

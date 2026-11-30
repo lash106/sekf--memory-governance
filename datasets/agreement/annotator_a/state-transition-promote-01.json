@@ -1,0 +1,51 @@
+{
+  "case_id": "state-transition-promote-01",
+  "category": "state_transition_promote",
+  "split": "test",
+  "annotators": [
+    "Krishna Panjiyar",
+    "pass_a_primary"
+  ],
+  "annotation_notes": "Empty memory, strong official support: PROMOTE new ACTIVE claim.",
+  "initial_memory": [],
+  "candidate": {
+    "claim_id": "f7631043-00de-5667-98e6-37c7004d77d4",
+    "claim_text": "The library opens at 08:00 on weekdays.",
+    "subject_key": "library",
+    "predicate_key": "weekday_open",
+    "object_text": "08:00",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "8b6ad060-5e20-5448-9e12-db8784c21dbd",
+      "content": "Library hours poster: weekdays open 08:00.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "NO_RELATED_CLAIM",
+    "conflict_type": "NONE",
+    "final_action": "PROMOTE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [
+        "f7631043-00de-5667-98e6-37c7004d77d4"
+      ],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

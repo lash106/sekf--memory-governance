@@ -1,0 +1,50 @@
+{
+  "case_id": "policy-refuted-01",
+  "category": "refuted_claim",
+  "split": "test",
+  "annotators": [
+    "Shailen Sutradhar"
+  ],
+  "annotation_notes": "Refuted below/at threshold: REJECT.",
+  "initial_memory": [],
+  "candidate": {
+    "claim_id": "ae0a29b7-412d-5be9-a699-afb5f18df2a7",
+    "claim_text": "Late fee is $75.",
+    "subject_key": "finance",
+    "predicate_key": "late_fee",
+    "object_text": "$75",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "7fb4a9e4-72c0-56d0-bd23-5f1cae78e14b",
+      "content": "Bursar notice: late fee remains $50; $75 is incorrect.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "REFUTED",
+    "temporal_relation": "NO_RELATED_CLAIM",
+    "conflict_type": "NONE",
+    "final_action": "REJECT",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [
+        "ae0a29b7-412d-5be9-a699-afb5f18df2a7"
+      ],
+      "attached_evidence_ids": []
+    }
+  }
+}

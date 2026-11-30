@@ -1,0 +1,77 @@
+{
+  "case_id": "judge-overlap-conflict-01",
+  "category": "overlapping_temporal_conflict",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla"
+  ],
+  "annotation_notes": "Overlapping windows with disagreeing sources: QUARANTINE.",
+  "initial_memory": [
+    {
+      "claim_id": "b5941d0e-a500-5bb0-b47c-51a810b45d64",
+      "claim_text": "Guest Wi-Fi passes last 24 hours.",
+      "subject_key": "wifi",
+      "predicate_key": "guest_pass_hours",
+      "object_text": "24",
+      "status": "ACTIVE",
+      "version": 1,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": "2026-12-31T00:00:00Z",
+      "confidence": 0.9,
+      "created_at": "2026-02-01T00:00:00Z",
+      "updated_at": "2026-02-01T00:00:00Z",
+      "supersedes_claim_id": null,
+      "evidence_ids": []
+    }
+  ],
+  "candidate": {
+    "claim_id": "5674713f-2bb0-5883-8414-3e62a35fc7ea",
+    "claim_text": "Guest Wi-Fi passes last 48 hours.",
+    "subject_key": "wifi",
+    "predicate_key": "guest_pass_hours",
+    "object_text": "48",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-09-01T00:00:00Z",
+    "valid_to": "2026-12-31T00:00:00Z",
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "60c6ef2d-69f6-5944-a006-1abf446048c4",
+      "content": "IT mirror A: guest passes last 48 hours.",
+      "source_id": "it-a",
+      "source_type": "web_page",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.7,
+      "metadata": {}
+    },
+    {
+      "evidence_id": "7d63c2a4-c82f-5670-8d77-c2f0ce32c1a3",
+      "content": "IT mirror B: guest passes still last 24 hours.",
+      "source_id": "it-b",
+      "source_type": "web_page",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.7,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "MIXED_EVIDENCE",
+    "temporal_relation": "OVERLAPPING_VALIDITY",
+    "conflict_type": "SOURCE_CONFLICT",
+    "final_action": "QUARANTINE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [],
+      "quarantined_claim_ids": [
+        "5674713f-2bb0-5883-8414-3e62a35fc7ea"
+      ],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

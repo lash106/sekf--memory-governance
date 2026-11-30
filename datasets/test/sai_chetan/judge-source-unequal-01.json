@@ -1,0 +1,79 @@
+{
+  "case_id": "judge-source-unequal-01",
+  "category": "conflicting_sources_unequal_reliability",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla"
+  ],
+  "annotation_notes": "Official vs anonymous blog: reliable wins as TEMPORAL_UPDATE / REVISE (B2).",
+  "initial_memory": [
+    {
+      "claim_id": "7cfa1b2b-4684-5b82-9573-a4662bce9c8b",
+      "claim_text": "Package pickup ends at 17:00.",
+      "subject_key": "mailroom",
+      "predicate_key": "package_pickup_end",
+      "object_text": "17:00",
+      "status": "ACTIVE",
+      "version": 1,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": null,
+      "confidence": 0.9,
+      "created_at": "2026-02-01T00:00:00Z",
+      "updated_at": "2026-02-01T00:00:00Z",
+      "supersedes_claim_id": null,
+      "evidence_ids": []
+    }
+  ],
+  "candidate": {
+    "claim_id": "82da3b01-b9a0-55a7-8f56-4f773539725b",
+    "claim_text": "Package pickup ends at 18:00.",
+    "subject_key": "mailroom",
+    "predicate_key": "package_pickup_end",
+    "object_text": "18:00",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "08b0cf7b-9f4b-5b37-aea3-4a641c0dbe85",
+      "content": "Mail services official page: pickup ends 18:00.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    },
+    {
+      "evidence_id": "03effa38-51c1-5796-bf34-8cdc2898da68",
+      "content": "Anonymous blog insists pickup still ends 17:00.",
+      "source_id": "anon-blog",
+      "source_type": "web_page",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.2,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "NEWER_UPDATE",
+    "conflict_type": "TEMPORAL_UPDATE",
+    "final_action": "REVISE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [
+        "7cfa1b2b-4684-5b82-9573-a4662bce9c8b"
+      ],
+      "new_active_claim_ids": [
+        "82da3b01-b9a0-55a7-8f56-4f773539725b"
+      ],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

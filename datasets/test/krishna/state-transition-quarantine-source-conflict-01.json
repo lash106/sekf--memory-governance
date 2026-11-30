@@ -1,0 +1,77 @@
+{
+  "case_id": "state-transition-quarantine-source-conflict-01",
+  "category": "state_transition_quarantine",
+  "split": "test",
+  "annotators": [
+    "Krishna Panjiyar"
+  ],
+  "annotation_notes": "Two similar-reliability sources disagree: SOURCE_CONFLICT -> QUARANTINE.",
+  "initial_memory": [
+    {
+      "claim_id": "a11a7f19-5982-52e7-8f87-907b03182594",
+      "claim_text": "Lot A parking is $2/hour.",
+      "subject_key": "parking",
+      "predicate_key": "lot_a_rate",
+      "object_text": "$2/hour",
+      "status": "ACTIVE",
+      "version": 1,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": null,
+      "confidence": 0.9,
+      "created_at": "2026-02-01T00:00:00Z",
+      "updated_at": "2026-02-01T00:00:00Z",
+      "supersedes_claim_id": null,
+      "evidence_ids": []
+    }
+  ],
+  "candidate": {
+    "claim_id": "3af21281-e2eb-53de-ae09-4bb1bab9ff8e",
+    "claim_text": "Lot A parking is $3/hour.",
+    "subject_key": "parking",
+    "predicate_key": "lot_a_rate",
+    "object_text": "$3/hour",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "80d199be-3641-5db9-93be-205c29429288",
+      "content": "Dept site A: Lot A is $3/hour.",
+      "source_id": "dept-site-a",
+      "source_type": "web_page",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.75,
+      "metadata": {}
+    },
+    {
+      "evidence_id": "ad3d5d44-8e1a-5e0d-8190-1c30181a3fb6",
+      "content": "Dept site B: Lot A remains $2/hour.",
+      "source_id": "dept-site-b",
+      "source_type": "web_page",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.74,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "MIXED_EVIDENCE",
+    "temporal_relation": "NEWER_UPDATE",
+    "conflict_type": "SOURCE_CONFLICT",
+    "final_action": "QUARANTINE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [],
+      "quarantined_claim_ids": [
+        "3af21281-e2eb-53de-ae09-4bb1bab9ff8e"
+      ],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

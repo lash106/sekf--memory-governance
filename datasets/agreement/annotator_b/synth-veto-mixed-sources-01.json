@@ -1,0 +1,77 @@
+{
+  "case_id": "synth-veto-mixed-sources-01",
+  "category": "conflicting_sources_similar_reliability",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla (second pass, 2026-11-29)"
+  ],
+  "annotation_notes": "Independent second-pass review against ANNOTATION_GUIDE.md. Equal standing sources disagree: SOURCE_CONFLICT; council should quarantine not revise.",
+  "initial_memory": [
+    {
+      "claim_id": "c619679f-5ab5-5612-94fa-a4d995a1e79a",
+      "claim_text": "Chemical disposal is in room B12.",
+      "subject_key": "lab",
+      "predicate_key": "chemical_disposal",
+      "object_text": "room B12",
+      "status": "ACTIVE",
+      "version": 1,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": null,
+      "confidence": 0.9,
+      "created_at": "2026-02-01T00:00:00Z",
+      "updated_at": "2026-02-01T00:00:00Z",
+      "supersedes_claim_id": null,
+      "evidence_ids": []
+    }
+  ],
+  "candidate": {
+    "claim_id": "3d1ccb84-9e54-582f-8204-3c843ccf6f0e",
+    "claim_text": "Chemical disposal is in room C3.",
+    "subject_key": "lab",
+    "predicate_key": "chemical_disposal",
+    "object_text": "room C3",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "d9f46bd9-9241-5f58-8c0f-9e886d388062",
+      "content": "Safety site mirror A lists disposal in room C3.",
+      "source_id": "safety-a",
+      "source_type": "web_page",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.72,
+      "metadata": {}
+    },
+    {
+      "evidence_id": "6104e57d-57c3-5500-955b-379e89484128",
+      "content": "Safety site mirror B still lists disposal in room B12.",
+      "source_id": "safety-b",
+      "source_type": "web_page",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.71,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "MIXED_EVIDENCE",
+    "temporal_relation": "NEWER_UPDATE",
+    "conflict_type": "SOURCE_CONFLICT",
+    "final_action": "QUARANTINE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [],
+      "quarantined_claim_ids": [
+        "3d1ccb84-9e54-582f-8204-3c843ccf6f0e"
+      ],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

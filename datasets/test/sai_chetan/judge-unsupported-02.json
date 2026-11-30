@@ -1,0 +1,48 @@
+{
+  "case_id": "judge-unsupported-02",
+  "category": "unsupported_claim",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla"
+  ],
+  "annotation_notes": "Evidence is off-topic for ticket price: INSUFFICIENT_EVIDENCE, KEEP_EPISODIC.",
+  "initial_memory": [],
+  "candidate": {
+    "claim_id": "1873e3f9-0c8a-5197-a052-6e49c23933e9",
+    "claim_text": "The ticket price is x2.",
+    "subject_key": "museum",
+    "predicate_key": "ticket_price",
+    "object_text": "x2",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "35eb8dac-9e10-538c-810e-5c62f6e90ed6",
+      "content": "Unrelated cafeteria menu note #2; no mention of ticket price.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.7,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "INSUFFICIENT_EVIDENCE",
+    "temporal_relation": "NO_RELATED_CLAIM",
+    "conflict_type": "NONE",
+    "final_action": "KEEP_EPISODIC",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

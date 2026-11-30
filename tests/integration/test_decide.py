@@ -67,6 +67,10 @@ def test_health() -> None:
     body = TestClient(create_app()).get("/health").json()
     assert body["status"] == "ok"
     assert body["contract_version"] == "v1"
+    assert body["provider"] in {"fake", "openai", "openai_compatible"}
+    assert "live" in body
+    assert "judge" in body
+    assert "model" in body
 
 
 def test_worked_example_revises_via_http(

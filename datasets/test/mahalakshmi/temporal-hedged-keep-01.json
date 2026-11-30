@@ -1,0 +1,65 @@
+{
+  "case_id": "temporal-hedged-keep-01",
+  "category": "unreliable_newer_contradiction",
+  "split": "test",
+  "annotators": [
+    "Mahalakshmi Rajkumar"
+  ],
+  "annotation_notes": "Hedged chat does not assert: INSUFFICIENT_EVIDENCE, KEEP_EPISODIC.",
+  "initial_memory": [
+    {
+      "claim_id": "0aeed201-30a2-50c7-88e3-25c4968d1bf6",
+      "claim_text": "Brunch ends at 13:00.",
+      "subject_key": "dining",
+      "predicate_key": "brunch_end",
+      "object_text": "13:00",
+      "status": "ACTIVE",
+      "version": 1,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": null,
+      "confidence": 0.9,
+      "created_at": "2026-02-01T00:00:00Z",
+      "updated_at": "2026-02-01T00:00:00Z",
+      "supersedes_claim_id": null,
+      "evidence_ids": []
+    }
+  ],
+  "candidate": {
+    "claim_id": "80ad6ed9-892a-59be-accc-feca76430811",
+    "claim_text": "Brunch ends at 14:00.",
+    "subject_key": "dining",
+    "predicate_key": "brunch_end",
+    "object_text": "14:00",
+    "source_id": "group-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "fbc31c7c-e0bb-591a-a516-d7a3c0aea7a8",
+      "content": "pretty sure brunch goes to 14:00 now? not positive",
+      "source_id": "group-chat",
+      "source_type": "chat",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.25,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "INSUFFICIENT_EVIDENCE",
+    "temporal_relation": "NEWER_UPDATE",
+    "conflict_type": "TEMPORAL_UPDATE",
+    "final_action": "KEEP_EPISODIC",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

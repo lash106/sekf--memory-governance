@@ -1,0 +1,67 @@
+{
+  "case_id": "state-transition-reject-01",
+  "category": "state_transition_reject",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla (second pass, 2026-11-29)"
+  ],
+  "annotation_notes": "Independent second-pass review against ANNOTATION_GUIDE.md. Official notice refutes candidate; ACTIVE stays intact: REJECT.",
+  "initial_memory": [
+    {
+      "claim_id": "647a01f6-df7c-51d2-a793-182f2f56df28",
+      "claim_text": "Lap swim ends at 21:00.",
+      "subject_key": "pool",
+      "predicate_key": "lap_swim_end",
+      "object_text": "21:00",
+      "status": "ACTIVE",
+      "version": 1,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": null,
+      "confidence": 0.9,
+      "created_at": "2026-02-01T00:00:00Z",
+      "updated_at": "2026-02-01T00:00:00Z",
+      "supersedes_claim_id": null,
+      "evidence_ids": []
+    }
+  ],
+  "candidate": {
+    "claim_id": "5bbe82c4-b475-594b-9063-cf8dd25998fc",
+    "claim_text": "Lap swim ends at 19:00.",
+    "subject_key": "pool",
+    "predicate_key": "lap_swim_end",
+    "object_text": "19:00",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "10a8f540-ad10-5b09-bdfc-89e7c15f009b",
+      "content": "Official aquatics notice: lap swim still ends at 21:00; 19:00 is incorrect.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "REFUTED",
+    "temporal_relation": "NEWER_UPDATE",
+    "conflict_type": "TEMPORAL_UPDATE",
+    "final_action": "REJECT",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [
+        "5bbe82c4-b475-594b-9063-cf8dd25998fc"
+      ],
+      "attached_evidence_ids": []
+    }
+  }
+}

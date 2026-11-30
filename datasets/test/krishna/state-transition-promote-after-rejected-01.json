@@ -1,0 +1,67 @@
+{
+  "case_id": "state-transition-promote-after-rejected-01",
+  "category": "state_transition_promote",
+  "split": "test",
+  "annotators": [
+    "Krishna Panjiyar"
+  ],
+  "annotation_notes": "Only REJECTED prior claim for key: treat as no related ACTIVE, PROMOTE.",
+  "initial_memory": [
+    {
+      "claim_id": "86c043c8-1959-5db4-bb61-e26826151263",
+      "claim_text": "Walk-in clinic ends at 16:00.",
+      "subject_key": "clinic",
+      "predicate_key": "walk_in_hours_end",
+      "object_text": "16:00",
+      "status": "REJECTED",
+      "version": 1,
+      "valid_from": null,
+      "valid_to": null,
+      "confidence": 0.9,
+      "created_at": "2026-02-01T00:00:00Z",
+      "updated_at": "2026-02-01T00:00:00Z",
+      "supersedes_claim_id": null,
+      "evidence_ids": []
+    }
+  ],
+  "candidate": {
+    "claim_id": "6976ce43-1199-59db-9984-602ccb12279c",
+    "claim_text": "Walk-in clinic ends at 17:00.",
+    "subject_key": "clinic",
+    "predicate_key": "walk_in_hours_end",
+    "object_text": "17:00",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "a9bc3158-1a1e-5c88-9715-cfc8bb7c1fcd",
+      "content": "Health center site: walk-in ends 17:00.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "NO_RELATED_CLAIM",
+    "conflict_type": "NONE",
+    "final_action": "PROMOTE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [
+        "6976ce43-1199-59db-9984-602ccb12279c"
+      ],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

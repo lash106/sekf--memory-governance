@@ -1,0 +1,50 @@
+{
+  "case_id": "judge-supported-new-01",
+  "category": "supported_new_claim",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla"
+  ],
+  "annotation_notes": "Clear official support for new Friday closing: PROMOTE.",
+  "initial_memory": [],
+  "candidate": {
+    "claim_id": "07cb40f3-0905-5624-a578-a706d1f6372a",
+    "claim_text": "The Friday closing is value-1.",
+    "subject_key": "lab_a",
+    "predicate_key": "closing_friday",
+    "object_text": "value-1",
+    "source_id": "notice-board",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "1734f520-bc2f-505b-a9b2-0ac93575018e",
+      "content": "Official notice: Friday closing is value-1.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "NO_RELATED_CLAIM",
+    "conflict_type": "NONE",
+    "final_action": "PROMOTE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [
+        "07cb40f3-0905-5624-a578-a706d1f6372a"
+      ],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

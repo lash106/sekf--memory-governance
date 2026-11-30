@@ -1,0 +1,50 @@
+{
+  "case_id": "judge-supported-new-04",
+  "category": "supported_new_claim",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla"
+  ],
+  "annotation_notes": "Clear official support for new doors open: PROMOTE.",
+  "initial_memory": [],
+  "candidate": {
+    "claim_id": "c9feee79-bff7-5ae4-a08d-d37304edbcc3",
+    "claim_text": "The doors open is value-4.",
+    "subject_key": "arena",
+    "predicate_key": "doors_open",
+    "object_text": "value-4",
+    "source_id": "notice-board",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "f056a062-805b-5af6-8704-c001f8138c56",
+      "content": "Official notice: doors open is value-4.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "NO_RELATED_CLAIM",
+    "conflict_type": "NONE",
+    "final_action": "PROMOTE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [
+        "c9feee79-bff7-5ae4-a08d-d37304edbcc3"
+      ],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

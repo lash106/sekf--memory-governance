@@ -1,0 +1,50 @@
+{
+  "case_id": "synth-veto-weak-provenance-01",
+  "category": "supported_by_weak_source",
+  "split": "test",
+  "annotators": [
+    "Mahalakshmi Rajkumar"
+  ],
+  "annotation_notes": "Supported content but reliability 0.4 (<0.6): synthesizer S4 veto path -> QUARANTINE.",
+  "initial_memory": [],
+  "candidate": {
+    "claim_id": "3219a0b3-2a56-50c9-91fd-0170f02a3033",
+    "claim_text": "The design studio weekend hours are 10:00-16:00.",
+    "subject_key": "studio",
+    "predicate_key": "weekend_hours",
+    "object_text": "10:00-16:00",
+    "source_id": "discord",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "c03214d3-bef7-554d-b703-06f06543dd68",
+      "content": "Discord: design studio weekend hours are 10:00-16:00.",
+      "source_id": "discord",
+      "source_type": "chat",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.4,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "NO_RELATED_CLAIM",
+    "conflict_type": "NONE",
+    "final_action": "QUARANTINE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [],
+      "quarantined_claim_ids": [
+        "3219a0b3-2a56-50c9-91fd-0170f02a3033"
+      ],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

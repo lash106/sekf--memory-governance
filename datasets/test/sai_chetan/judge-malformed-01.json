@@ -1,0 +1,50 @@
+{
+  "case_id": "judge-malformed-01",
+  "category": "malformed_input",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla"
+  ],
+  "annotation_notes": "Malformed extractor output (??? / UNKNOWN_MALFORMED): INVALID_INPUT -> ESCALATE_FOR_REVIEW.",
+  "initial_memory": [],
+  "candidate": {
+    "claim_id": "57234fda-5151-5866-9500-b0412073bea3",
+    "claim_text": "???",
+    "subject_key": "unknown",
+    "predicate_key": "unknown",
+    "object_text": "UNKNOWN_MALFORMED",
+    "source_id": "corrupt-extractor",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": null,
+    "valid_to": null,
+    "extractor_confidence": 0.1,
+    "metadata": {
+      "malformed": true
+    }
+  },
+  "evidence": [
+    {
+      "evidence_id": "59607e02-786e-529c-bd39-c5994fd76f81",
+      "content": "n/a",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-09-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "INVALID_INPUT",
+    "temporal_relation": "NO_RELATED_CLAIM",
+    "conflict_type": "NONE",
+    "final_action": "ESCALATE_FOR_REVIEW",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

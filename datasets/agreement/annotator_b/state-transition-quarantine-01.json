@@ -1,0 +1,50 @@
+{
+  "case_id": "state-transition-quarantine-01",
+  "category": "state_transition_quarantine",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla (second pass, 2026-11-29)"
+  ],
+  "annotation_notes": "Independent second-pass review against ANNOTATION_GUIDE.md. Supported by weak chat only: QUARANTINE (guide A3).",
+  "initial_memory": [],
+  "candidate": {
+    "claim_id": "e55fbfe5-b8e8-5aca-9533-9f6b4155abc4",
+    "claim_text": "The makerspace laser is open to students with training.",
+    "subject_key": "makerspace",
+    "predicate_key": "laser_access",
+    "object_text": "students with training",
+    "source_id": "club-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "dbd2def3-3ad9-5320-b176-5dfe65adfe50",
+      "content": "Club chat: makerspace laser open to students with training.",
+      "source_id": "club-chat",
+      "source_type": "chat",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.35,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "NO_RELATED_CLAIM",
+    "conflict_type": "NONE",
+    "final_action": "QUARANTINE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [],
+      "quarantined_claim_ids": [
+        "e55fbfe5-b8e8-5aca-9533-9f6b4155abc4"
+      ],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

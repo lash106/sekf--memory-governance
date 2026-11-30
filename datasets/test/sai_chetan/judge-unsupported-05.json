@@ -1,0 +1,48 @@
+{
+  "case_id": "judge-unsupported-05",
+  "category": "unsupported_claim",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla"
+  ],
+  "annotation_notes": "Evidence is off-topic for ticket SLA: INSUFFICIENT_EVIDENCE, KEEP_EPISODIC.",
+  "initial_memory": [],
+  "candidate": {
+    "claim_id": "3b5ef039-ce3b-560e-bc2f-b6bbbd533cf3",
+    "claim_text": "The ticket SLA is x5.",
+    "subject_key": "it_help",
+    "predicate_key": "ticket_sla",
+    "object_text": "x5",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "11ee97ef-6c78-5f44-9177-ec82a1670376",
+      "content": "Unrelated cafeteria menu note #5; no mention of ticket SLA.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.7,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "INSUFFICIENT_EVIDENCE",
+    "temporal_relation": "NO_RELATED_CLAIM",
+    "conflict_type": "NONE",
+    "final_action": "KEEP_EPISODIC",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

@@ -11,14 +11,31 @@ from sekf.api.app import build_default_governance
 from sekf.errors import ProviderUnavailable
 from sekf.judge.compose import build_judge_from_env, load_project_env
 from sekf.judge.fake import FakeJudge
+from sekf.judge.fixture import FixtureJudge
 from sekf.judge.llm import LLMJudge
 
 
 def test_default_judge_is_fake(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("SEKF_PROVIDER", "fake")
+    monkeypatch.delenv("SEKF_JUDGE", raising=False)
     judge = build_judge_from_env()
     assert isinstance(judge, FakeJudge)
     assert isinstance(build_default_governance()._judge, FakeJudge)
+
+
+def test_fixture_judge_selected_when_requested(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("SEKF_PROVIDER", "fake")
+    monkeypatch.setenv("SEKF_JUDGE", "fixture")
+    judge = build_judge_from_env()
+    assert isinstance(judge, FixtureJudge)
+    assert isinstance(build_default_governance()._judge, FixtureJudge)
+
+
+def test_unknown_sekf_judge_is_not_a_silent_fallback(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("SEKF_PROVIDER", "fake")
+    monkeypatch.setenv("SEKF_JUDGE", "mystery")
+    with pytest.raises(ProviderUnavailable, match="SEKF_JUDGE"):
+        build_judge_from_env()
 
 
 def test_openai_provider_selects_llm_judge(monkeypatch: pytest.MonkeyPatch) -> None:

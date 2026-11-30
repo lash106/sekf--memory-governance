@@ -64,3 +64,11 @@ data/
 outputs/
 
 CLAUDE.local.md
+
+# Local-only aside snapshots (results kept out of git)
+_local_aside/
+
+# Local zip bundles (may be regenerated; never pack .env into these)
+*.zip
+sekf-*-bundle.zip
+frontend/dist/

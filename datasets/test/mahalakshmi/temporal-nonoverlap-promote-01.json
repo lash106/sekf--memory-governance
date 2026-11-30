@@ -1,0 +1,67 @@
+{
+  "case_id": "temporal-nonoverlap-promote-01",
+  "category": "non_overlapping_temporal_validity",
+  "split": "test",
+  "annotators": [
+    "Mahalakshmi Rajkumar"
+  ],
+  "annotation_notes": "Old claim period ended; new claim for a later period: PROMOTE without supersede (B1).",
+  "initial_memory": [
+    {
+      "claim_id": "9e46b554-297b-5379-8a70-ece1a3e631c6",
+      "claim_text": "Add/drop deadline was 2026-02-10.",
+      "subject_key": "registrar",
+      "predicate_key": "add_drop_deadline",
+      "object_text": "2026-02-10",
+      "status": "ACTIVE",
+      "version": 1,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": "2026-02-10T23:59:59Z",
+      "confidence": 0.9,
+      "created_at": "2026-02-01T00:00:00Z",
+      "updated_at": "2026-02-01T00:00:00Z",
+      "supersedes_claim_id": null,
+      "evidence_ids": []
+    }
+  ],
+  "candidate": {
+    "claim_id": "33f880b6-5904-5e59-9668-45909629786d",
+    "claim_text": "Add/drop deadline is 2026-09-15.",
+    "subject_key": "registrar",
+    "predicate_key": "add_drop_deadline",
+    "object_text": "2026-09-15",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-08-15T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "913a986f-d3dd-5c62-b1eb-71795c5e9763",
+      "content": "Fall catalog: add/drop deadline is 2026-09-15.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "NON_OVERLAPPING_VALIDITY",
+    "conflict_type": "NONE",
+    "final_action": "PROMOTE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [
+        "33f880b6-5904-5e59-9668-45909629786d"
+      ],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

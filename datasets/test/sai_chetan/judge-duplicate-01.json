@@ -1,0 +1,67 @@
+{
+  "case_id": "judge-duplicate-01",
+  "category": "duplicate_paraphrase",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla"
+  ],
+  "annotation_notes": "Same value restatement with supporting evidence: ATTACH_EVIDENCE.",
+  "initial_memory": [
+    {
+      "claim_id": "a7eb817a-6900-55ec-938f-5eb6e77e54c6",
+      "claim_text": "The doors open is same-1.",
+      "subject_key": "arena",
+      "predicate_key": "doors_open",
+      "object_text": "same-1",
+      "status": "ACTIVE",
+      "version": 1,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": null,
+      "confidence": 0.9,
+      "created_at": "2026-02-01T00:00:00Z",
+      "updated_at": "2026-02-01T00:00:00Z",
+      "supersedes_claim_id": null,
+      "evidence_ids": []
+    }
+  ],
+  "candidate": {
+    "claim_id": "98cb30c8-fcef-528c-9269-1f2bad825db3",
+    "claim_text": "The doors open is same-1.",
+    "subject_key": "arena",
+    "predicate_key": "doors_open",
+    "object_text": "same-1",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-01-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "f3800a25-b47f-5fa5-a437-f43cf36e9c3b",
+      "content": "Reminder: doors open is still same-1.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "SAME_PERIOD",
+    "conflict_type": "DUPLICATE",
+    "final_action": "ATTACH_EVIDENCE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": [
+        "f3800a25-b47f-5fa5-a437-f43cf36e9c3b"
+      ]
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "case_id": "judge-nonoverlap-01",
+  "category": "non_overlapping_temporal_validity",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla"
+  ],
+  "annotation_notes": "Prior period closed; new period claim: PROMOTE.",
+  "initial_memory": [
+    {
+      "claim_id": "a2555bd6-ad7e-5455-909f-cd1981756887",
+      "claim_text": "Spring term fee was $100.",
+      "subject_key": "term",
+      "predicate_key": "fee",
+      "object_text": "$100",
+      "status": "ACTIVE",
+      "version": 1,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": "2026-05-15T00:00:00Z",
+      "confidence": 0.9,
+      "created_at": "2026-02-01T00:00:00Z",
+      "updated_at": "2026-02-01T00:00:00Z",
+      "supersedes_claim_id": null,
+      "evidence_ids": []
+    }
+  ],
+  "candidate": {
+    "claim_id": "dfbfc67c-f265-5cfd-831f-e7186f887cc8",
+    "claim_text": "Fall term fee is $110.",
+    "subject_key": "term",
+    "predicate_key": "fee",
+    "object_text": "$110",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-08-15T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "fa1bc1dd-06c8-55fe-b688-30e576d2e75e",
+      "content": "Fall bulletin: term fee is $110.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "NON_OVERLAPPING_VALIDITY",
+    "conflict_type": "NONE",
+    "final_action": "PROMOTE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [
+        "dfbfc67c-f265-5cfd-831f-e7186f887cc8"
+      ],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

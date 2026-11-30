@@ -28,9 +28,7 @@ from typing import Any
 
 from live_retry import with_retries
 from run_dev_pilot import (
-    ACTIONS,
     ROOT,
-    _f1,
     fake_run_config,
     git_sha,
     live_configured,
@@ -41,6 +39,7 @@ from run_dev_pilot import (
     run_council,
     run_storage,
 )
+
 from sekf.baselines import DirectStorageBaseline, LatestWriteWinsBaseline, StaticRagBaseline
 from sekf.contracts import (
     CandidateClaim,
@@ -48,7 +47,6 @@ from sekf.contracts import (
     DecideRequest,
     EvidenceRecord,
     ExistingClaim,
-    FinalAction,
     RunConfig,
 )
 from sekf.judge.llm.judge import LLMJudge

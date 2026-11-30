@@ -573,7 +573,7 @@ def build_mahalakshmi() -> list[tuple[Path, dict]]:
         (
             "synth-veto-unreliable-revise-01",
             "unreliable_newer_contradiction",
-            "Asserted newer value from weak source: would look like REVISE but provenance veto -> QUARANTINE.",
+            "Weak-source newer value: looks like REVISE but provenance veto -> QUARANTINE.",
             [
                 mem(
                     "m-sv2",
@@ -610,7 +610,7 @@ def build_mahalakshmi() -> list[tuple[Path, dict]]:
         (
             "synth-veto-mixed-sources-01",
             "conflicting_sources_similar_reliability",
-            "Equal standing sources disagree: SOURCE_CONFLICT; council should quarantine not revise.",
+            "Equal sources disagree: SOURCE_CONFLICT; quarantine not revise.",
             [
                 mem(
                     "m-sv3",

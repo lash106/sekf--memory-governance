@@ -28,8 +28,8 @@ TEST_DIR = ROOT / "datasets" / "test"
 
 sys.path.insert(0, str(EXPERIMENTS))
 
-from live_retry import with_retries  # noqa: E402
-from run_dev_pilot import (  # noqa: E402
+from live_retry import with_retries  # type: ignore[import-not-found]  # noqa: E402
+from run_dev_pilot import (  # type: ignore[import-not-found]  # noqa: E402
     git_sha,
     live_configured,
     live_run_config,

@@ -24,7 +24,12 @@ TEST_DIR = ROOT / "datasets" / "test"
 
 sys.path.insert(0, str(EXPERIMENTS))
 
-from run_dev_pilot import fake_run_config, git_sha, request_for, summarize  # noqa: E402
+from run_dev_pilot import (  # type: ignore[import-not-found]  # noqa: E402
+    fake_run_config,
+    git_sha,
+    request_for,
+    summarize,
+)
 
 from sekf.baselines.single_judge.baseline import SingleJudgeBaseline  # noqa: E402
 from sekf.contracts import FinalAction, JudgeLabel, JudgeRequest  # noqa: E402

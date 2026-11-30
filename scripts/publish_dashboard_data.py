@@ -35,7 +35,7 @@ DEV_DIR = ROOT / "datasets" / "dev"
 # Allow importing experiments/run_dev_pilot helpers.
 sys.path.insert(0, str(EXPERIMENTS))
 
-from run_dev_pilot import (  # noqa: E402
+from run_dev_pilot import (  # type: ignore[import-not-found]  # noqa: E402
     fake_run_config,
     git_sha,
     request_for,

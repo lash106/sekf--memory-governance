@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import json
-import uuid
 import urllib.request
+import uuid
 
 API = "http://127.0.0.1:8000/v1/decide"
 
@@ -114,9 +114,10 @@ for name, expect, claim, obj, evid, sub, pred, src, rel in CASES:
     ok = got == expect
     if not ok:
         failed += 1
+    provider = (d.get("judge") or {}).get("provider")
     print(
         f"{'OK' if ok else 'FAIL'} {name}: expect={expect} got={got} "
-        f"rules={d['decision']['rule_ids_fired']} judge={judge} provider={(d.get('judge') or {}).get('provider')}"
+        f"rules={d['decision']['rule_ids_fired']} judge={judge} provider={provider}"
     )
 
 raise SystemExit(failed)

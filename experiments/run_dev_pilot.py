@@ -330,7 +330,8 @@ def write_readme(
         f"Split: `dev`. Cases loaded: {n_cases}. Mode: `dry_run`. Temperature: 0. Seed: 0.",
         f"Env files loaded: {', '.join(summary['env_files']) or 'none'}.",
         f"Live API used: {'yes' if summary['live'] else 'no'}.",
-        f"Model: `{summary.get('model', 'fake/none')}`. Provider: `{summary.get('provider', 'fake')}`.",
+        f"Model: `{summary.get('model', 'fake/none')}`.",
+        f"Provider: `{summary.get('provider', 'fake')}`.",
         (
             "Macro-F1 averages F1 over the seven final actions that appear in the gold "
             "labels or the predictions. Promotion precision and recall use PROMOTE. "

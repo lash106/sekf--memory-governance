@@ -1,0 +1,67 @@
+{
+  "case_id": "veto-extractor-duplicate-ml-01",
+  "category": "duplicate_paraphrase",
+  "split": "test",
+  "annotators": [
+    "Mahalakshmi Rajkumar"
+  ],
+  "annotation_notes": "Same value as the active claim, worded differently: attach the evidence (A5). Extractor confidence 0.45 (< 0.50) is the point of this case: it exercises Synthesizer check S3 / R_SYN_VETO, which did not fire on dev (PR #28). Gold is labeled by meaning (guide A5): a human reading the evidence sees the claim is correct, so if the veto quarantines it, that is a veto cost, not a gold error. Annotator: confirm or change.",
+  "initial_memory": [
+    {
+      "claim_id": "470c2ff9-1378-5a32-9ab8-b42dda078a69",
+      "claim_text": "The career center is in the Student Union, room 2100.",
+      "subject_key": "career_center",
+      "predicate_key": "location",
+      "object_text": "Student Union 2100",
+      "status": "ACTIVE",
+      "version": 1,
+      "valid_from": null,
+      "valid_to": null,
+      "confidence": 0.9,
+      "created_at": "2026-01-02T00:00:00Z",
+      "updated_at": "2026-01-02T00:00:00Z",
+      "supersedes_claim_id": null,
+      "evidence_ids": []
+    }
+  ],
+  "candidate": {
+    "claim_id": "607272a5-a3fc-588b-8938-ad808b43281d",
+    "claim_text": "Career Center: Student Union, Rm 2100.",
+    "subject_key": "career_center",
+    "predicate_key": "location",
+    "object_text": "Student Union 2100",
+    "source_id": "career-center-site",
+    "observed_at": "2026-11-19T12:00:00Z",
+    "valid_from": null,
+    "valid_to": null,
+    "extractor_confidence": 0.45,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "1a39a835-bad2-5cad-bf0f-4662904e1ddf",
+      "content": "Visit the Career Center in the Student Union, Room 2100.",
+      "source_id": "career-center-site",
+      "source_type": "official_document",
+      "published_at": "2026-08-01T00:00:00Z",
+      "retrieved_at": "2026-11-19T12:00:00Z",
+      "reliability": 0.9,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "SAME_PERIOD",
+    "conflict_type": "PARAPHRASE",
+    "final_action": "ATTACH_EVIDENCE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": [
+        "1a39a835-bad2-5cad-bf0f-4662904e1ddf"
+      ]
+    }
+  }
+}

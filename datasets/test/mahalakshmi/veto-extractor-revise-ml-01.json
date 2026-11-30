@@ -1,0 +1,69 @@
+{
+  "case_id": "veto-extractor-revise-ml-01",
+  "category": "reliable_newer_correction",
+  "split": "test",
+  "annotators": [
+    "Mahalakshmi Rajkumar"
+  ],
+  "annotation_notes": "Official notice (0.95) announces a later closing time from Nov 16; it takes over the 17:00 claim: revise (A6). Extractor confidence 0.4 (< 0.50) is the point of this case: it exercises Synthesizer check S3 / R_SYN_VETO, which did not fire on dev (PR #28). Gold is labeled by meaning (guide A6): a human reading the evidence sees the claim is correct, so if the veto quarantines it, that is a veto cost, not a gold error. Annotator: confirm or change.",
+  "initial_memory": [
+    {
+      "claim_id": "52e38b1d-f427-5cf5-8b56-989587a7d8db",
+      "claim_text": "The student health center closes at 17:00 on weekdays.",
+      "subject_key": "student_health_center",
+      "predicate_key": "weekday_closing_time",
+      "object_text": "17:00",
+      "status": "ACTIVE",
+      "version": 1,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": null,
+      "confidence": 0.9,
+      "created_at": "2026-01-02T00:00:00Z",
+      "updated_at": "2026-01-02T00:00:00Z",
+      "supersedes_claim_id": null,
+      "evidence_ids": []
+    }
+  ],
+  "candidate": {
+    "claim_id": "1de26608-c519-5181-987b-587d09906aba",
+    "claim_text": "The student health center closes at 19:00 on weekdays.",
+    "subject_key": "student_health_center",
+    "predicate_key": "weekday_closing_time",
+    "object_text": "19:00",
+    "source_id": "health-center-site",
+    "observed_at": "2026-11-18T16:00:00Z",
+    "valid_from": "2026-11-16T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.4,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "9ec92806-bfc9-53c6-b557-42e317125baf",
+      "content": "Starting November 16, the Student Health Center is open until 19:00 Monday through Friday.",
+      "source_id": "health-center-site",
+      "source_type": "official_document",
+      "published_at": "2026-11-10T00:00:00Z",
+      "retrieved_at": "2026-11-18T16:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "NEWER_UPDATE",
+    "conflict_type": "TEMPORAL_UPDATE",
+    "final_action": "REVISE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [
+        "52e38b1d-f427-5cf5-8b56-989587a7d8db"
+      ],
+      "new_active_claim_ids": [
+        "1de26608-c519-5181-987b-587d09906aba"
+      ],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

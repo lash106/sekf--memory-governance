@@ -1,0 +1,50 @@
+{
+  "case_id": "veto-extractor-promote-ml-01",
+  "category": "supported_new_claim",
+  "split": "test",
+  "annotators": [
+    "Mahalakshmi Rajkumar"
+  ],
+  "annotation_notes": "New fact, nothing in memory, official source (0.95) states it directly: promote (A7). Extractor confidence 0.35 (< 0.50) is the point of this case: it exercises Synthesizer check S3 / R_SYN_VETO, which did not fire on dev (PR #28). Gold is labeled by meaning (guide A7): a human reading the evidence sees the claim is correct, so if the veto quarantines it, that is a veto cost, not a gold error. Annotator: confirm or change.",
+  "initial_memory": [],
+  "candidate": {
+    "claim_id": "ff5810f4-3b01-5ff8-9bdc-375a9b502c78",
+    "claim_text": "The engineering library is open on Saturdays from 10:00 to 18:00.",
+    "subject_key": "engineering_library",
+    "predicate_key": "saturday_hours",
+    "object_text": "10:00-18:00",
+    "source_id": "library-site",
+    "observed_at": "2026-11-20T18:00:00Z",
+    "valid_from": null,
+    "valid_to": null,
+    "extractor_confidence": 0.35,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "5eb00137-7075-5aa1-ac1e-51660a50a18a",
+      "content": "Engineering Library hours: Saturday 10:00-18:00.",
+      "source_id": "library-site",
+      "source_type": "official_document",
+      "published_at": "2026-11-15T00:00:00Z",
+      "retrieved_at": "2026-11-20T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "NO_RELATED_CLAIM",
+    "conflict_type": "NONE",
+    "final_action": "PROMOTE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [
+        "ff5810f4-3b01-5ff8-9bdc-375a9b502c78"
+      ],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

@@ -48,10 +48,16 @@ export function ResultsTab({ summary, perCase, loading, error, pilotSource }: Pr
   const sourceLabel = sourceDescription(pilotSource, summary)
   const caseHint =
     pilotSource === 'live'
-      ? 'Action mix over the live probe cases that completed before early stop.'
+      ? unpromising
+        ? 'Action mix over the live probe cases that completed before early stop.'
+        : 'Action mix over the live Groq probe cases (single_judge + council).'
       : pilotSource === 'test'
-        ? 'Action mix over the 60 test-split cases (FakeJudge offline).'
-        : 'Action mix over the same 63 dev cases. Direct storage promotes all; static RAG keeps all episodic.'
+        ? summary.live
+          ? 'Action mix over the 60 test-split cases (live Judge where filled).'
+          : 'Action mix over the 60 test-split cases (FakeJudge offline).'
+        : summary.live
+          ? 'Action mix over the 63 dev cases (live Judge).'
+          : 'Action mix over the same 63 dev cases. Direct storage promotes all; static RAG keeps all episodic.'
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>

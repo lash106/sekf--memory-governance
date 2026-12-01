@@ -1,7 +1,1 @@
-promising=False
-stop_reason=unpromising:error_rate=1.0 > 0.35
-n=20
-macro_f1=0.0373
-error_rate=1.0
-elapsed_s=109.3
-awaiting_user_input=True
+PROMISING — Groq live test-split pilot (60 cases). Replaces earlier OpenRouter free-model early-stop probe.

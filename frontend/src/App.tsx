@@ -27,7 +27,15 @@ const SOURCES: PilotSource[] = ['dev', 'test', 'live']
 
 export default function App() {
   const [tab, setTab] = useState<TabId>('results')
-  const [pilotSource, setPilotSource] = useState<PilotSource>('test')
+  const [pilotSource, setPilotSource] = useState<PilotSource>(() => {
+    try {
+      const saved = sessionStorage.getItem('sekf_pilot_source')
+      if (saved === 'dev' || saved === 'test' || saved === 'live') return saved
+    } catch {
+      /* ignore */
+    }
+    return 'dev'
+  })
   const [liveAvailable, setLiveAvailable] = useState(false)
   const [summary, setSummary] = useState<PilotSummary | null>(null)
   const [perCase, setPerCase] = useState<PerCaseRow[]>([])
@@ -136,7 +144,14 @@ export default function App() {
                     ? 'Live probe artifacts not ready'
                     : PILOT_SOURCE_LABELS[src]
                 }
-                onClick={() => setPilotSource(src)}
+                onClick={() => {
+                  setPilotSource(src)
+                  try {
+                    sessionStorage.setItem('sekf_pilot_source', src)
+                  } catch {
+                    /* ignore */
+                  }
+                }}
               >
                 {PILOT_SOURCE_LABELS[src]}
               </button>

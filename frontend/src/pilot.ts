@@ -122,16 +122,27 @@ export function cellAt(
 
 export function sourceDescription(source: PilotSource, summary: PilotSummary | null): string {
   if (source === 'dev') {
-    return `Dev Oct 29 pilot (FakeJudge) · ${summary?.n_cases ?? 63} cases`
+    const n = summary?.n_cases ?? 63
+    if (summary?.live) {
+      return `Dev live (${summary.model ?? 'llm'}) · ${n} cases`
+    }
+    return `Dev Oct 29 pilot (FakeJudge) · ${n} cases`
   }
   if (source === 'test') {
-    return `Test-split offline (FakeJudge on datasets/test) · ${summary?.n_cases ?? 60} cases`
+    const n = summary?.n_cases ?? 60
+    if (summary?.live) {
+      return `Test live (${summary.model ?? 'llm'}) · ${n} cases`
+    }
+    return `Test-split offline (FakeJudge on datasets/test) · ${n} cases`
   }
-  const model = summary?.model ?? 'OpenRouter'
+  const model = summary?.model ?? 'llm'
   const n = summary?.n_cases ?? 0
-  const req = summary?.n_requested
-  const span = req != null ? `${n}/${req}` : String(n)
-  return `Live expanded probe (${model}) · ${span} cases`
+  if (summary?.promising === false) {
+    const req = summary.n_requested
+    const span = req != null ? `${n}/${req}` : String(n)
+    return `Live probe stopped early (${model}) · ${span} cases`
+  }
+  return `Live probe (${model}) · ${n} cases`
 }
 
 export function isLiveUnpromising(summary: PilotSummary | null): boolean {

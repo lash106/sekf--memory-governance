@@ -69,15 +69,24 @@ export function HonestyStrip({ summary, health, pilotSource }: Props) {
   ]
 
   const titles: Record<PilotSource, string> = {
-    dev: 'Selected pilot honesty (dev Oct 29 FakeJudge)',
-    test: 'Selected pilot honesty (test-split FakeJudge)',
-    live: 'Selected pilot honesty (live expanded probe)',
+    dev: summary?.live
+      ? 'Selected pilot honesty (dev live)'
+      : 'Selected pilot honesty (dev offline FakeJudge)',
+    test: summary?.live
+      ? 'Selected pilot honesty (test live)'
+      : 'Selected pilot honesty (test-split FakeJudge)',
+    live: summary?.promising === false
+      ? 'Selected pilot honesty (live probe — stopped early)'
+      : 'Selected pilot honesty (live Groq probe)',
   }
 
   const hints: Record<PilotSource, string> = {
     dev: 'Metrics from dev_summary.json. Toggle Dev / Test / Live probe in the header.',
-    test: 'Metrics from test_summary.json (datasets/test offline). Toggle Dev / Test / Live probe in the header.',
-    live: 'Metrics from live_summary.json (OpenRouter probe). May be NOT PROMISING if rate-limited.',
+    test: 'Metrics from test_summary.json. Toggle Dev / Test / Live probe in the header.',
+    live:
+      summary?.promising === false
+        ? 'Metrics from live_summary.json. Provider failure probe — not a SEKF quality result.'
+        : 'Metrics from live_summary.json (Groq live single_judge + council on datasets/test).',
   }
 
   return (

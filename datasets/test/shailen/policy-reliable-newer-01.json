@@ -1,0 +1,69 @@
+{
+  "case_id": "policy-reliable-newer-01",
+  "category": "reliable_newer_correction",
+  "split": "test",
+  "annotators": [
+    "Shailen Sutradhar"
+  ],
+  "annotation_notes": "Reliable newer correction: REVISE.",
+  "initial_memory": [
+    {
+      "claim_id": "97c81932-7cbc-5f15-a4fd-7f5c43690b98",
+      "claim_text": "ID replacement fee is $15.",
+      "subject_key": "id_office",
+      "predicate_key": "replacement_fee",
+      "object_text": "$15",
+      "status": "ACTIVE",
+      "version": 1,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": null,
+      "confidence": 0.9,
+      "created_at": "2026-02-01T00:00:00Z",
+      "updated_at": "2026-02-01T00:00:00Z",
+      "supersedes_claim_id": null,
+      "evidence_ids": []
+    }
+  ],
+  "candidate": {
+    "claim_id": "13333e58-1172-5744-be94-9d73878aa8a3",
+    "claim_text": "ID replacement fee is $20.",
+    "subject_key": "id_office",
+    "predicate_key": "replacement_fee",
+    "object_text": "$20",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "871645db-82f9-54f0-9a8d-4d31a352bc88",
+      "content": "ID office bulletin: replacement fee is now $20.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "NEWER_UPDATE",
+    "conflict_type": "TEMPORAL_UPDATE",
+    "final_action": "REVISE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [
+        "97c81932-7cbc-5f15-a4fd-7f5c43690b98"
+      ],
+      "new_active_claim_ids": [
+        "13333e58-1172-5744-be94-9d73878aa8a3"
+      ],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

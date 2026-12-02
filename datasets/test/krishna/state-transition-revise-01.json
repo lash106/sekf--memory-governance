@@ -1,0 +1,69 @@
+{
+  "case_id": "state-transition-revise-01",
+  "category": "state_transition_revise",
+  "split": "test",
+  "annotators": [
+    "Krishna Panjiyar"
+  ],
+  "annotation_notes": "Reliable newer correction of ACTIVE claim: REVISE (supersede old).",
+  "initial_memory": [
+    {
+      "claim_id": "30ecad54-1f41-5d15-9c90-ad8db84d2853",
+      "claim_text": "The library opens at 07:00 on weekdays.",
+      "subject_key": "library",
+      "predicate_key": "weekday_open",
+      "object_text": "07:00",
+      "status": "ACTIVE",
+      "version": 1,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": null,
+      "confidence": 0.9,
+      "created_at": "2026-02-01T00:00:00Z",
+      "updated_at": "2026-02-01T00:00:00Z",
+      "supersedes_claim_id": null,
+      "evidence_ids": []
+    }
+  ],
+  "candidate": {
+    "claim_id": "b2c54626-fe2a-50e4-a9b0-30e1848a8c42",
+    "claim_text": "The library opens at 08:00 on weekdays.",
+    "subject_key": "library",
+    "predicate_key": "weekday_open",
+    "object_text": "08:00",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "3460ae6f-9e0b-5b17-9538-408d18f55939",
+      "content": "Beginning November, weekday opening is 08:00.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "NEWER_UPDATE",
+    "conflict_type": "TEMPORAL_UPDATE",
+    "final_action": "REVISE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [
+        "30ecad54-1f41-5d15-9c90-ad8db84d2853"
+      ],
+      "new_active_claim_ids": [
+        "b2c54626-fe2a-50e4-a9b0-30e1848a8c42"
+      ],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

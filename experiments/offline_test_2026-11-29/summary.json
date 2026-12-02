@@ -1,0 +1,125 @@
+{
+  "n_cases": 60,
+  "systems": [
+    {
+      "system": "direct_storage",
+      "n": 60,
+      "macro_f1": 0.05405405405405405,
+      "macro_f1_ci95": [
+        0.03361344537815126,
+        0.07407407407407407
+      ],
+      "promotion_precision": 0.23333333333333334,
+      "promotion_recall": 1.0,
+      "revision_accuracy": 0.0,
+      "unnecessary_quarantine_rate": 0.0,
+      "false_promotion_rate": 1.0,
+      "false_promotion_hits": 32,
+      "false_promotion_support": 32,
+      "retrieval_recall_at_5": 1.0,
+      "p95_latency_ms": 0.0,
+      "tokens": 0,
+      "llm_calls": 0,
+      "estimated_cost_usd": 0.0,
+      "judge_labels_present": 60,
+      "contradiction_f1_note": "Judge contradiction F1 is computed when a system returns a Judge label. The deterministic baselines do not."
+    },
+    {
+      "system": "latest_write_wins",
+      "n": 60,
+      "macro_f1": 0.13796653796653796,
+      "macro_f1_ci95": [
+        0.09806949806949807,
+        0.17477437816420865
+      ],
+      "promotion_precision": 0.3870967741935484,
+      "promotion_recall": 0.8571428571428571,
+      "revision_accuracy": 1.0,
+      "unnecessary_quarantine_rate": 0.0,
+      "false_promotion_rate": 0.15625,
+      "false_promotion_hits": 5,
+      "false_promotion_support": 32,
+      "retrieval_recall_at_5": 1.0,
+      "p95_latency_ms": 0.0,
+      "tokens": 0,
+      "llm_calls": 0,
+      "estimated_cost_usd": 0.0,
+      "judge_labels_present": 60,
+      "contradiction_f1_note": "Judge contradiction F1 is computed when a system returns a Judge label. The deterministic baselines do not."
+    },
+    {
+      "system": "static_rag",
+      "n": 60,
+      "macro_f1": 0.050880626223091974,
+      "macro_f1_ci95": [
+        0.029850746268656716,
+        0.0735930735930736
+      ],
+      "promotion_precision": 0.0,
+      "promotion_recall": 0.0,
+      "revision_accuracy": 0.0,
+      "unnecessary_quarantine_rate": 0.0,
+      "false_promotion_rate": 0.0,
+      "false_promotion_hits": 0,
+      "false_promotion_support": 32,
+      "retrieval_recall_at_5": 1.0,
+      "p95_latency_ms": 0.0,
+      "tokens": 0,
+      "llm_calls": 0,
+      "estimated_cost_usd": 0.0,
+      "judge_labels_present": 60,
+      "contradiction_f1_note": "Judge contradiction F1 is computed when a system returns a Judge label. The deterministic baselines do not."
+    },
+    {
+      "system": "generic_ensemble",
+      "n": 60,
+      "macro_f1": 0.15873015873015875,
+      "macro_f1_ci95": [
+        0.11177347242921014,
+        0.19871794871794876
+      ],
+      "promotion_precision": 0.2857142857142857,
+      "promotion_recall": 1.0,
+      "revision_accuracy": 0.0,
+      "unnecessary_quarantine_rate": 0.0,
+      "false_promotion_rate": 1.0,
+      "false_promotion_hits": 32,
+      "false_promotion_support": 32,
+      "retrieval_recall_at_5": 1.0,
+      "p95_latency_ms": 0.0,
+      "tokens": 0,
+      "llm_calls": 0,
+      "estimated_cost_usd": 0.0,
+      "judge_labels_present": 60,
+      "contradiction_f1_note": "Judge contradiction F1 is computed when a system returns a Judge label. The deterministic baselines do not."
+    },
+    {
+      "system": "policy-v1",
+      "n": 60,
+      "macro_f1": 0.5595794681508968,
+      "macro_f1_ci95": [
+        0.47931291274944526,
+        0.645187165775401
+      ],
+      "promotion_precision": 0.7368421052631579,
+      "promotion_recall": 1.0,
+      "revision_accuracy": 1.0,
+      "unnecessary_quarantine_rate": 0.08333333333333333,
+      "false_promotion_rate": 0.15625,
+      "false_promotion_hits": 5,
+      "false_promotion_support": 32,
+      "retrieval_recall_at_5": 1.0,
+      "p95_latency_ms": 0.0,
+      "tokens": 0,
+      "llm_calls": 0,
+      "estimated_cost_usd": 0.0,
+      "judge_labels_present": 60,
+      "contradiction_f1_note": "Judge contradiction F1 is computed when a system returns a Judge label. The deterministic baselines do not."
+    },
+    {
+      "system": "single_judge",
+      "status": "not_run",
+      "reason": "needs SEKF_PROVIDER=openai and SEKF_LLM_API_KEY; no substitute model is used"
+    }
+  ]
+}

@@ -49,8 +49,22 @@ from sekf.synthesizer.deterministic import DeterministicSynthesizer
 
 ROOT = Path(__file__).resolve().parents[1]
 DEV = ROOT / "datasets" / "dev"
-OUT = ROOT / "experiments" / "dev_pilot_2026-10-29"
+DEFAULT_OUT = ROOT / "experiments" / "dev_pilot_2026-10-29"
 ACTIONS = [action.value for action in FinalAction]
+
+
+def pilot_out_dir() -> Path:
+    """Output directory for summary/per_case/README.
+
+    Default keeps the Oct 29 offline pilot path. Set `SEKF_PILOT_OUT` to a path
+    relative to the repo root (or absolute) for a separate live run.
+    """
+
+    raw = (os.getenv("SEKF_PILOT_OUT") or "").strip()
+    if not raw:
+        return DEFAULT_OUT
+    path = Path(raw)
+    return path if path.is_absolute() else (ROOT / path)
 
 
 def parse_env_file(path: Path) -> dict[str, str]:
@@ -296,14 +310,28 @@ def fmt(value: float | int | None) -> str:
     return str(value)
 
 
-def write_readme(summary: dict[str, Any], n_cases: int, sha: str, notes: list[str]) -> None:
+def write_readme(
+    summary: dict[str, Any],
+    n_cases: int,
+    sha: str,
+    notes: list[str],
+    *,
+    out_dir: Path,
+) -> None:
+    title = (
+        f"# Live development pilot, {datetime.now(UTC).date().isoformat()}"
+        if summary.get("live")
+        else "# Development pilot, 29 October 2026"
+    )
     lines = [
-        "# Development pilot, 29 October 2026",
+        title,
         "",
         f"Git commit recorded at run time: `{sha}`.",
         f"Split: `dev`. Cases loaded: {n_cases}. Mode: `dry_run`. Temperature: 0. Seed: 0.",
         f"Env files loaded: {', '.join(summary['env_files']) or 'none'}.",
         f"Live API used: {'yes' if summary['live'] else 'no'}.",
+        f"Model: `{summary.get('model', 'fake/none')}`.",
+        f"Provider: `{summary.get('provider', 'fake')}`.",
         (
             "Macro-F1 averages F1 over the seven final actions that appear in the gold "
             "labels or the predictions. Promotion precision and recall use PROMOTE. "
@@ -348,7 +376,7 @@ def write_readme(summary: dict[str, Any], n_cases: int, sha: str, notes: list[st
     for note in notes:
         lines.append(f"- {note}")
     lines.append("")
-    (OUT / "README.md").write_text("\n".join(lines), encoding="utf-8")
+    (out_dir / "README.md").write_text("\n".join(lines), encoding="utf-8")
 
 
 async def main() -> None:
@@ -473,17 +501,18 @@ async def main() -> None:
             "proposed_council": summarize(grouped["proposed_council"]),
         },
     }
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    with (OUT / "per_case.jsonl").open("w", encoding="utf-8") as handle:
+    out_dir = pilot_out_dir()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    with (out_dir / "per_case.jsonl").open("w", encoding="utf-8") as handle:
         for row in per_case:
             handle.write(json.dumps(row) + "\n")
-    write_readme(summary, len(cases), summary["git_sha"], notes)
+    write_readme(summary, len(cases), summary["git_sha"], notes, out_dir=out_dir)
     print(
         json.dumps({"live": live, "env_files": env_files, "systems": summary["systems"]}, indent=2)
     )
     print(f"cases {len(cases)}")
-    print(f"wrote {OUT}")
+    print(f"wrote {out_dir}")
 
 
 if __name__ == "__main__":

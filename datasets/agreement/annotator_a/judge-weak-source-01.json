@@ -1,0 +1,51 @@
+{
+  "case_id": "judge-weak-source-01",
+  "category": "supported_by_weak_source",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla",
+    "pass_a_primary"
+  ],
+  "annotation_notes": "Supported by weak source only: QUARANTINE.",
+  "initial_memory": [],
+  "candidate": {
+    "claim_id": "ef19d236-676f-5e30-b060-bea7175b92ca",
+    "claim_text": "Greenhouse public tours are on Saturdays.",
+    "subject_key": "greenhouse",
+    "predicate_key": "public_tours",
+    "object_text": "Saturdays",
+    "source_id": "instagram",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "b6311bd7-346d-5c26-9c18-716ae2fb355e",
+      "content": "Instagram comment: greenhouse public tours are on Saturdays.",
+      "source_id": "instagram",
+      "source_type": "chat",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.4,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "NO_RELATED_CLAIM",
+    "conflict_type": "NONE",
+    "final_action": "QUARANTINE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [],
+      "quarantined_claim_ids": [
+        "ef19d236-676f-5e30-b060-bea7175b92ca"
+      ],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

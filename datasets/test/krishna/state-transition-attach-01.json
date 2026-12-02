@@ -1,0 +1,67 @@
+{
+  "case_id": "state-transition-attach-01",
+  "category": "state_transition_attach",
+  "split": "test",
+  "annotators": [
+    "Krishna Panjiyar"
+  ],
+  "annotation_notes": "Same value restatement with new official reminder: ATTACH_EVIDENCE.",
+  "initial_memory": [
+    {
+      "claim_id": "7c049202-4a91-5cad-bf75-440c4cf6a624",
+      "claim_text": "Campus cafe coffee is $2.50.",
+      "subject_key": "cafe",
+      "predicate_key": "coffee_price",
+      "object_text": "$2.50",
+      "status": "ACTIVE",
+      "version": 1,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": null,
+      "confidence": 0.9,
+      "created_at": "2026-02-01T00:00:00Z",
+      "updated_at": "2026-02-01T00:00:00Z",
+      "supersedes_claim_id": null,
+      "evidence_ids": []
+    }
+  ],
+  "candidate": {
+    "claim_id": "28fdd22e-279f-5113-b389-09e13499e52e",
+    "claim_text": "Campus cafe coffee is $2.50.",
+    "subject_key": "cafe",
+    "predicate_key": "coffee_price",
+    "object_text": "$2.50",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-01-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "ef3c2171-9518-5fe6-9d29-f488c2ccf249",
+      "content": "Reminder flyer: campus cafe coffee remains $2.50.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "SAME_PERIOD",
+    "conflict_type": "DUPLICATE",
+    "final_action": "ATTACH_EVIDENCE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": [
+        "ef3c2171-9518-5fe6-9d29-f488c2ccf249"
+      ]
+    }
+  }
+}

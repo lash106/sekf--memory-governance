@@ -1,8 +1,10 @@
 """Choose the Judge implementation from the environment. Owner: Sai Chetan.
 
-`SEKF_PROVIDER=fake` (default) keeps the deterministic FakeJudge used by tests.
-`SEKF_PROVIDER=openai` builds `LLMJudge` on `OpenAICompatibleProvider`. Unknown values
-fail; there is no silent fallback.
+`SEKF_PROVIDER=fake` (default) keeps an offline Judge. Within fake mode,
+`SEKF_JUDGE=fake` (default) is the CI substring FakeJudge; `SEKF_JUDGE=fixture`
+is the richer lexical FixtureJudge (REFUTED / MIXED / INVALID without a network).
+`SEKF_PROVIDER=openai` builds `LLMJudge` on `OpenAICompatibleProvider` and ignores
+`SEKF_JUDGE`. Unknown values fail; there is no silent fallback.
 """
 
 from __future__ import annotations
@@ -12,6 +14,7 @@ from pathlib import Path
 
 from sekf.errors import ProviderUnavailable
 from sekf.judge.fake import FakeJudge
+from sekf.judge.fixture import FixtureJudge
 from sekf.judge.interface import Judge
 from sekf.judge.llm.judge import LLMJudge
 from sekf.providers.factory import create_provider_from_env
@@ -45,14 +48,23 @@ def load_project_env(path: Path | None = None) -> None:
 
 
 def build_judge_from_env() -> Judge:
-    """Return FakeJudge or LLMJudge according to `SEKF_PROVIDER`."""
+    """Return FakeJudge, FixtureJudge, or LLMJudge from the environment."""
 
     load_project_env()
-    name = (os.getenv("SEKF_PROVIDER") or "fake").strip().lower()
-    if name in {"", "fake"}:
-        return FakeJudge()
-    if name in {"openai", "openai_compatible"}:
+    provider = (os.getenv("SEKF_PROVIDER") or "fake").strip().lower()
+    if provider in {"openai", "openai_compatible"}:
         return LLMJudge(create_provider_from_env())
+    if provider not in {"", "fake"}:
+        raise ProviderUnavailable(
+            f"unknown SEKF_PROVIDER={provider!r}; expected 'fake' or 'openai' (no silent fallback)"
+        )
+
+    judge_name = (os.getenv("SEKF_JUDGE") or "fake").strip().lower() or "fake"
+    if judge_name == "fake":
+        return FakeJudge()
+    if judge_name == "fixture":
+        return FixtureJudge()
     raise ProviderUnavailable(
-        f"unknown SEKF_PROVIDER={name!r}; expected 'fake' or 'openai' (no silent fallback)"
+        f"unknown SEKF_JUDGE={judge_name!r}; expected 'fake' or 'fixture' when "
+        "SEKF_PROVIDER=fake (no silent fallback)"
     )

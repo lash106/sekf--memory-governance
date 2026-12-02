@@ -1,0 +1,67 @@
+{
+  "case_id": "judge-duplicate-03",
+  "category": "duplicate_paraphrase",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla"
+  ],
+  "annotation_notes": "Same value restatement with supporting evidence: ATTACH_EVIDENCE.",
+  "initial_memory": [
+    {
+      "claim_id": "9fae5f32-aa84-5ca9-8bb1-d964bd2ea7ab",
+      "claim_text": "The ticket SLA is same-3.",
+      "subject_key": "it_help",
+      "predicate_key": "ticket_sla",
+      "object_text": "same-3",
+      "status": "ACTIVE",
+      "version": 1,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": null,
+      "confidence": 0.9,
+      "created_at": "2026-02-01T00:00:00Z",
+      "updated_at": "2026-02-01T00:00:00Z",
+      "supersedes_claim_id": null,
+      "evidence_ids": []
+    }
+  ],
+  "candidate": {
+    "claim_id": "1587077b-2132-5164-a81d-5e243a4cb4ff",
+    "claim_text": "The ticket SLA is same-3.",
+    "subject_key": "it_help",
+    "predicate_key": "ticket_sla",
+    "object_text": "same-3",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-01-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "f4928661-2c3d-5755-8cf7-a5f894392630",
+      "content": "Reminder: ticket SLA is still same-3.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "SAME_PERIOD",
+    "conflict_type": "DUPLICATE",
+    "final_action": "ATTACH_EVIDENCE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": [
+        "f4928661-2c3d-5755-8cf7-a5f894392630"
+      ]
+    }
+  }
+}

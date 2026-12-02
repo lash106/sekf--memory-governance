@@ -1,0 +1,136 @@
+{
+  "generated_at": "2026-11-30T03:02:38.193852+00:00",
+  "git_sha": "6c2a4d85d8a023fc1515661d7cc23b161bd43db6",
+  "split": "test",
+  "n_cases": 60,
+  "live": true,
+  "provider": "openai",
+  "model": "openai/gpt-oss-120b",
+  "historian": "DeterministicHistorian",
+  "synthesizer": "DeterministicSynthesizer",
+  "policy": "policy-v1",
+  "mode": "dry_run",
+  "systems": {
+    "direct_storage": {
+      "n": 60,
+      "final_action_macro_f1": 0.0541,
+      "promotion_precision": 0.2333,
+      "promotion_recall": 1.0,
+      "revision_accuracy": 0.0,
+      "contradiction_f1_refuted": null,
+      "median_latency_ms": 0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "predicted_actions": {
+        "PROMOTE": 60
+      },
+      "errors": 0
+    },
+    "latest_write_wins": {
+      "n": 60,
+      "final_action_macro_f1": 0.138,
+      "promotion_precision": 0.3871,
+      "promotion_recall": 0.8571,
+      "revision_accuracy": 1.0,
+      "contradiction_f1_refuted": null,
+      "median_latency_ms": 0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "predicted_actions": {
+        "REVISE": 29,
+        "PROMOTE": 31
+      },
+      "errors": 0
+    },
+    "static_rag": {
+      "n": 60,
+      "final_action_macro_f1": 0.0509,
+      "promotion_precision": null,
+      "promotion_recall": 0.0,
+      "revision_accuracy": 0.0,
+      "contradiction_f1_refuted": null,
+      "median_latency_ms": 0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "predicted_actions": {
+        "KEEP_EPISODIC": 60
+      },
+      "errors": 0
+    },
+    "generic_ensemble": {
+      "n": 60,
+      "final_action_macro_f1": 0.1587,
+      "promotion_precision": 0.2857,
+      "promotion_recall": 1.0,
+      "revision_accuracy": 0.0,
+      "contradiction_f1_refuted": 0.0,
+      "median_latency_ms": 0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "predicted_actions": {
+        "PROMOTE": 49,
+        "KEEP_EPISODIC": 11
+      },
+      "errors": 0
+    },
+    "proposed_council": {
+      "n": 60,
+      "final_action_macro_f1": 0.939,
+      "promotion_precision": 1.0,
+      "promotion_recall": 1.0,
+      "revision_accuracy": 0.875,
+      "contradiction_f1_refuted": 0.9231,
+      "median_latency_ms": 795,
+      "llm_calls": 60,
+      "tokens": 55402,
+      "estimated_cost_usd": 0.0,
+      "predicted_actions": {
+        "ATTACH_EVIDENCE": 4,
+        "ESCALATE_FOR_REVIEW": 3,
+        "KEEP_EPISODIC": 15,
+        "PROMOTE": 14,
+        "QUARANTINE": 11,
+        "REJECT": 6,
+        "REVISE": 7
+      },
+      "errors": 0
+    },
+    "single_judge": {
+      "n": 60,
+      "final_action_macro_f1": 0.8388,
+      "promotion_precision": 1.0,
+      "promotion_recall": 0.9286,
+      "revision_accuracy": 1.0,
+      "contradiction_f1_refuted": null,
+      "median_latency_ms": 874,
+      "llm_calls": 60,
+      "tokens": 64294,
+      "estimated_cost_usd": 0.0,
+      "predicted_actions": {
+        "ATTACH_EVIDENCE": 4,
+        "ESCALATE_FOR_REVIEW": 3,
+        "QUARANTINE": 12,
+        "PROMOTE": 13,
+        "KEEP_EPISODIC": 10,
+        "REJECT": 6,
+        "REVISE": 12
+      },
+      "errors": 0
+    }
+  },
+  "source": "datasets/test FakeJudge offline regen for dashboard",
+  "offline_eval_ref": "experiments/offline_test_2026-11-29/summary.json",
+  "single_judge_fill": "live_configured_provider",
+  "fill_stop_reason": "completed",
+  "single_judge_n": 60,
+  "live_council_replaced": true,
+  "rpm": 20.0,
+  "llm_base_url": "https://api.groq.com/openai/v1",
+  "council_n": 60,
+  "honest": true,
+  "council_fill": "live_configured_provider"
+}

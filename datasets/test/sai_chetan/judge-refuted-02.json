@@ -1,0 +1,50 @@
+{
+  "case_id": "judge-refuted-02",
+  "category": "refuted_claim",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla"
+  ],
+  "annotation_notes": "Official notice explicitly refutes bad-2: REJECT.",
+  "initial_memory": [],
+  "candidate": {
+    "claim_id": "a416650b-332f-5f21-b3fc-4c62ed441847",
+    "claim_text": "The ticket price is bad-2.",
+    "subject_key": "museum",
+    "predicate_key": "ticket_price",
+    "object_text": "bad-2",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "dcb7f7ae-f59c-5d31-8575-7f7daf93ae06",
+      "content": "Official notice: ticket price remains good-2; bad-2 is incorrect.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "REFUTED",
+    "temporal_relation": "NO_RELATED_CLAIM",
+    "conflict_type": "NONE",
+    "final_action": "REJECT",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [
+        "a416650b-332f-5f21-b3fc-4c62ed441847"
+      ],
+      "attached_evidence_ids": []
+    }
+  }
+}

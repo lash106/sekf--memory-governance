@@ -1,0 +1,69 @@
+{
+  "case_id": "judge-reliable-newer-03",
+  "category": "reliable_newer_correction",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla"
+  ],
+  "annotation_notes": "Official newer value: REVISE.",
+  "initial_memory": [
+    {
+      "claim_id": "06d940c0-cb81-5e80-a594-2044a9e7475b",
+      "claim_text": "The doors open is old-3.",
+      "subject_key": "arena",
+      "predicate_key": "doors_open",
+      "object_text": "old-3",
+      "status": "ACTIVE",
+      "version": 1,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": null,
+      "confidence": 0.9,
+      "created_at": "2026-02-01T00:00:00Z",
+      "updated_at": "2026-02-01T00:00:00Z",
+      "supersedes_claim_id": null,
+      "evidence_ids": []
+    }
+  ],
+  "candidate": {
+    "claim_id": "1b590609-5439-5020-bf56-c04726aae9e0",
+    "claim_text": "The doors open is new-3.",
+    "subject_key": "arena",
+    "predicate_key": "doors_open",
+    "object_text": "new-3",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "11fc58bc-c364-55fc-a887-78b4a6032c6f",
+      "content": "Beginning November, doors open is new-3.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "NEWER_UPDATE",
+    "conflict_type": "TEMPORAL_UPDATE",
+    "final_action": "REVISE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [
+        "06d940c0-cb81-5e80-a594-2044a9e7475b"
+      ],
+      "new_active_claim_ids": [
+        "1b590609-5439-5020-bf56-c04726aae9e0"
+      ],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

@@ -1,0 +1,1 @@
+PROMISING — Groq live test-split pilot (60 cases). Replaces earlier OpenRouter free-model early-stop probe.

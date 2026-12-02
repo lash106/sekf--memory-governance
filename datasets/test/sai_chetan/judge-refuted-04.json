@@ -1,0 +1,50 @@
+{
+  "case_id": "judge-refuted-04",
+  "category": "refuted_claim",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla"
+  ],
+  "annotation_notes": "Official notice explicitly refutes bad-4: REJECT.",
+  "initial_memory": [],
+  "candidate": {
+    "claim_id": "4c00c173-5201-5259-9a7f-728515b68ccf",
+    "claim_text": "The nurse line hours is bad-4.",
+    "subject_key": "clinic",
+    "predicate_key": "nurse_line",
+    "object_text": "bad-4",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "7e49da7d-386d-5da5-ad77-377176244dce",
+      "content": "Official notice: nurse line hours remains good-4; bad-4 is incorrect.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "REFUTED",
+    "temporal_relation": "NO_RELATED_CLAIM",
+    "conflict_type": "NONE",
+    "final_action": "REJECT",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [
+        "4c00c173-5201-5259-9a7f-728515b68ccf"
+      ],
+      "attached_evidence_ids": []
+    }
+  }
+}

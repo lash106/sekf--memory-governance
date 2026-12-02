@@ -1,0 +1,50 @@
+{
+  "case_id": "judge-supported-new-08",
+  "category": "supported_new_claim",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla"
+  ],
+  "annotation_notes": "Clear official support for new key deposit: PROMOTE.",
+  "initial_memory": [],
+  "candidate": {
+    "claim_id": "5b2c738b-ad63-595b-9284-b69f862fc781",
+    "claim_text": "The key deposit is value-8.",
+    "subject_key": "housing",
+    "predicate_key": "key_deposit",
+    "object_text": "value-8",
+    "source_id": "notice-board",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "65185720-f509-545e-a565-5107bea5210b",
+      "content": "Official notice: key deposit is value-8.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "NO_RELATED_CLAIM",
+    "conflict_type": "NONE",
+    "final_action": "PROMOTE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [
+        "5b2c738b-ad63-595b-9284-b69f862fc781"
+      ],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

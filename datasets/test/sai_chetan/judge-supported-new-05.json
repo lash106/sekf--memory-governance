@@ -1,0 +1,50 @@
+{
+  "case_id": "judge-supported-new-05",
+  "category": "supported_new_claim",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla"
+  ],
+  "annotation_notes": "Clear official support for new nurse line hours: PROMOTE.",
+  "initial_memory": [],
+  "candidate": {
+    "claim_id": "fcfa69d5-833c-5dd6-b270-54aa92f96105",
+    "claim_text": "The nurse line hours is value-5.",
+    "subject_key": "clinic",
+    "predicate_key": "nurse_line",
+    "object_text": "value-5",
+    "source_id": "notice-board",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "fb60ee3f-6632-5318-82af-2cbda59fe826",
+      "content": "Official notice: nurse line hours is value-5.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "NO_RELATED_CLAIM",
+    "conflict_type": "NONE",
+    "final_action": "PROMOTE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [
+        "fcfa69d5-833c-5dd6-b270-54aa92f96105"
+      ],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

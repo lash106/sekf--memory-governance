@@ -16,11 +16,12 @@ REPO = Path(__file__).resolve().parents[2]
 def make_repo(tmp_path: Path) -> Path:
     """A tiny git repo with a dataset, prompts, and constraints, like the real layout."""
     (tmp_path / "datasets" / "dev").mkdir(parents=True)
-    (tmp_path / "datasets" / "dev" / "a.json").write_text('{"case_id": "a"}\n')
-    (tmp_path / "datasets" / "dev" / "b.json").write_text('{"case_id": "b"}\n')
+    # newline="\n" keeps LF on Windows so sha256_bytes matches the intended content.
+    (tmp_path / "datasets" / "dev" / "a.json").write_text('{"case_id": "a"}\n', newline="\n")
+    (tmp_path / "datasets" / "dev" / "b.json").write_text('{"case_id": "b"}\n', newline="\n")
     (tmp_path / "prompts" / "judge").mkdir(parents=True)
-    (tmp_path / "prompts" / "judge" / "v1.txt").write_text("judge prompt")
-    (tmp_path / "constraints.txt").write_text("pydantic==2.0\n")
+    (tmp_path / "prompts" / "judge" / "v1.txt").write_text("judge prompt", newline="\n")
+    (tmp_path / "constraints.txt").write_text("pydantic==2.0\n", newline="\n")
     env = {
         "GIT_AUTHOR_NAME": "t",
         "GIT_AUTHOR_EMAIL": "t@t",
@@ -65,13 +66,13 @@ def test_manifest_records_what_identifies_the_run(tmp_path: Path) -> None:
 
 def test_a_dirty_tree_is_flagged_because_the_sha_alone_would_mislead(tmp_path: Path) -> None:
     repo = make_repo(tmp_path)
-    (repo / "prompts" / "judge" / "v1.txt").write_text("edited after the commit")
+    (repo / "prompts" / "judge" / "v1.txt").write_text("edited after the commit", newline="\n")
     assert build(repo).git.dirty is True
 
 
 def test_not_a_git_repo_is_recorded_as_unknown_not_a_crash(tmp_path: Path) -> None:
     (tmp_path / "datasets" / "dev").mkdir(parents=True)
-    (tmp_path / "datasets" / "dev" / "a.json").write_text("{}")
+    (tmp_path / "datasets" / "dev" / "a.json").write_text("{}", newline="\n")
     m = build(tmp_path)
     assert m.git.commit is None and m.git.dirty is None
 
@@ -81,9 +82,9 @@ def test_dataset_hash_changes_when_any_case_changes_and_is_stable_otherwise(tmp_
     data = repo / "datasets" / "dev"
     first = mf.hash_dataset(data)
     assert mf.hash_dataset(data) == first  # stable
-    (data / "b.json").write_text('{"case_id": "b", "edited": true}\n')
+    (data / "b.json").write_text('{"case_id": "b", "edited": true}\n', newline="\n")
     assert mf.hash_dataset(data)[0] != first[0]  # edit
-    (data / "c.json").write_text("{}")
+    (data / "c.json").write_text("{}", newline="\n")
     assert mf.hash_dataset(data)[1] == 3  # addition is counted
     (data / "c.json").rename(data / "d.json")
     renamed = mf.hash_dataset(data)[0]
@@ -148,8 +149,8 @@ def test_differences_name_what_changed_since_the_original_run(tmp_path: Path) ->
     repo = make_repo(tmp_path)
     saved = build(repo)
     assert mf.differences(saved, build(repo)) == []
-    (repo / "prompts" / "judge" / "v1.txt").write_text("a changed prompt")
-    (repo / "datasets" / "dev" / "a.json").write_text('{"case_id": "a", "x": 1}\n')
+    (repo / "prompts" / "judge" / "v1.txt").write_text("a changed prompt", newline="\n")
+    (repo / "datasets" / "dev" / "a.json").write_text('{"case_id": "a", "x": 1}\n', newline="\n")
     changed = build(repo, model="gpt-4o-mini")
     reasons = "\n".join(mf.differences(saved, changed))
     assert "prompts.judge/v1.txt" in reasons

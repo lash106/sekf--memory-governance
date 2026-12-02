@@ -1,0 +1,50 @@
+{
+  "case_id": "judge-supported-new-02",
+  "category": "supported_new_claim",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla"
+  ],
+  "annotation_notes": "Clear official support for new Monday opening: PROMOTE.",
+  "initial_memory": [],
+  "candidate": {
+    "claim_id": "f06968fe-b6c1-5462-9fcf-f036d588eba9",
+    "claim_text": "The Monday opening is value-2.",
+    "subject_key": "lab_b",
+    "predicate_key": "opening_monday",
+    "object_text": "value-2",
+    "source_id": "notice-board",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "ef98f5eb-d288-5e87-8969-ab5c94cbeee1",
+      "content": "Official notice: Monday opening is value-2.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "NO_RELATED_CLAIM",
+    "conflict_type": "NONE",
+    "final_action": "PROMOTE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [
+        "f06968fe-b6c1-5462-9fcf-f036d588eba9"
+      ],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "case_id": "judge-unreliable-newer-02",
+  "category": "unreliable_newer_contradiction",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla"
+  ],
+  "annotation_notes": "Asserted but weak source: QUARANTINE (A3).",
+  "initial_memory": [
+    {
+      "claim_id": "8994546b-8b2c-5a22-bd9f-d1de4ada2333",
+      "claim_text": "Shuttle route 2 ends at stop-2.",
+      "subject_key": "shuttle",
+      "predicate_key": "route_2",
+      "object_text": "stop-2",
+      "status": "ACTIVE",
+      "version": 1,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": null,
+      "confidence": 0.9,
+      "created_at": "2026-02-01T00:00:00Z",
+      "updated_at": "2026-02-01T00:00:00Z",
+      "supersedes_claim_id": null,
+      "evidence_ids": []
+    }
+  ],
+  "candidate": {
+    "claim_id": "3a0b5790-cb65-5baf-9c46-8c599fd24173",
+    "claim_text": "Shuttle route 2 ends at stop-X2.",
+    "subject_key": "shuttle",
+    "predicate_key": "route_2",
+    "object_text": "stop-X2",
+    "source_id": "group-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "5f5fbb87-c85f-58f3-ba59-91fb54ee6ce0",
+      "content": "Group chat asserts shuttle route 2 now ends at stop-X2.",
+      "source_id": "group-chat",
+      "source_type": "chat",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.35,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "NEWER_UPDATE",
+    "conflict_type": "TEMPORAL_UPDATE",
+    "final_action": "QUARANTINE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [],
+      "quarantined_claim_ids": [
+        "3a0b5790-cb65-5baf-9c46-8c599fd24173"
+      ],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

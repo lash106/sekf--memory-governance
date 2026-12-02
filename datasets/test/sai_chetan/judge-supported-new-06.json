@@ -1,0 +1,50 @@
+{
+  "case_id": "judge-supported-new-06",
+  "category": "supported_new_claim",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla"
+  ],
+  "annotation_notes": "Clear official support for new ticket SLA: PROMOTE.",
+  "initial_memory": [],
+  "candidate": {
+    "claim_id": "10ec15a2-a97a-50d9-bd53-bbf4f85f7f83",
+    "claim_text": "The ticket SLA is value-6.",
+    "subject_key": "it_help",
+    "predicate_key": "ticket_sla",
+    "object_text": "value-6",
+    "source_id": "notice-board",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "5ead7eed-6dfd-5ab1-9ec4-a048f2271205",
+      "content": "Official notice: ticket SLA is value-6.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "NO_RELATED_CLAIM",
+    "conflict_type": "NONE",
+    "final_action": "PROMOTE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [
+        "10ec15a2-a97a-50d9-bd53-bbf4f85f7f83"
+      ],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

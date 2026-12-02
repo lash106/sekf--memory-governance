@@ -1,0 +1,48 @@
+{
+  "case_id": "judge-unsupported-04",
+  "category": "unsupported_claim",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla"
+  ],
+  "annotation_notes": "Evidence is off-topic for nurse line hours: INSUFFICIENT_EVIDENCE, KEEP_EPISODIC.",
+  "initial_memory": [],
+  "candidate": {
+    "claim_id": "f91c1d0b-4558-5c90-9330-53b9b4be0ca7",
+    "claim_text": "The nurse line hours is x4.",
+    "subject_key": "clinic",
+    "predicate_key": "nurse_line",
+    "object_text": "x4",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "df751a8f-128f-5797-982c-896d35932077",
+      "content": "Unrelated cafeteria menu note #4; no mention of nurse line hours.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.7,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "INSUFFICIENT_EVIDENCE",
+    "temporal_relation": "NO_RELATED_CLAIM",
+    "conflict_type": "NONE",
+    "final_action": "KEEP_EPISODIC",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

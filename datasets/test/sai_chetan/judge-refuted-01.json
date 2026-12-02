@@ -1,0 +1,50 @@
+{
+  "case_id": "judge-refuted-01",
+  "category": "refuted_claim",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla"
+  ],
+  "annotation_notes": "Official notice explicitly refutes bad-1: REJECT.",
+  "initial_memory": [],
+  "candidate": {
+    "claim_id": "e6ddb9cd-bb12-54ac-af39-d8250bc84742",
+    "claim_text": "The Monday opening is bad-1.",
+    "subject_key": "lab_b",
+    "predicate_key": "opening_monday",
+    "object_text": "bad-1",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "29cebfaa-1687-5159-943c-a893ecba7134",
+      "content": "Official notice: Monday opening remains good-1; bad-1 is incorrect.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "REFUTED",
+    "temporal_relation": "NO_RELATED_CLAIM",
+    "conflict_type": "NONE",
+    "final_action": "REJECT",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [
+        "e6ddb9cd-bb12-54ac-af39-d8250bc84742"
+      ],
+      "attached_evidence_ids": []
+    }
+  }
+}

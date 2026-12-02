@@ -1,0 +1,85 @@
+{
+  "case_id": "state-transition-revise-chain-01",
+  "category": "state_transition_revise",
+  "split": "test",
+  "annotators": [
+    "Krishna Panjiyar"
+  ],
+  "annotation_notes": "ACTIVE v2 already superseded an older claim; newer official value revises again.",
+  "initial_memory": [
+    {
+      "claim_id": "70e7cc44-68f8-5997-94c2-7ab25c1d87b4",
+      "claim_text": "Gym member check-in is card swipe.",
+      "subject_key": "gym",
+      "predicate_key": "member_checkin",
+      "object_text": "card swipe",
+      "status": "SUPERSEDED",
+      "version": 1,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": null,
+      "confidence": 0.9,
+      "created_at": "2026-02-01T00:00:00Z",
+      "updated_at": "2026-02-01T00:00:00Z",
+      "supersedes_claim_id": null,
+      "evidence_ids": []
+    },
+    {
+      "claim_id": "5ce85470-c37d-5f6d-a8d4-5c373e594ba2",
+      "claim_text": "Gym member check-in is QR code.",
+      "subject_key": "gym",
+      "predicate_key": "member_checkin",
+      "object_text": "QR code",
+      "status": "ACTIVE",
+      "version": 2,
+      "valid_from": "2026-06-01T00:00:00Z",
+      "valid_to": null,
+      "confidence": 0.9,
+      "created_at": "2026-06-01T00:00:00Z",
+      "updated_at": "2026-06-01T00:00:00Z",
+      "supersedes_claim_id": "70e7cc44-68f8-5997-94c2-7ab25c1d87b4",
+      "evidence_ids": []
+    }
+  ],
+  "candidate": {
+    "claim_id": "80114115-3cf0-5724-938e-8663c8a4e286",
+    "claim_text": "Gym member check-in is mobile app.",
+    "subject_key": "gym",
+    "predicate_key": "member_checkin",
+    "object_text": "mobile app",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "94dee2e3-6a4f-5d98-bfad-54511df8f2e7",
+      "content": "Rec center bulletin: check-in is now via the mobile app.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "NEWER_UPDATE",
+    "conflict_type": "TEMPORAL_UPDATE",
+    "final_action": "REVISE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [
+        "5ce85470-c37d-5f6d-a8d4-5c373e594ba2"
+      ],
+      "new_active_claim_ids": [
+        "80114115-3cf0-5724-938e-8663c8a4e286"
+      ],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

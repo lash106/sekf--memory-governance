@@ -1,0 +1,67 @@
+{
+  "case_id": "synth-veto-unreliable-revise-01",
+  "category": "unreliable_newer_contradiction",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla (second pass, 2026-11-29)"
+  ],
+  "annotation_notes": "Independent second-pass review against ANNOTATION_GUIDE.md. Asserted newer value from weak source: would look like REVISE but provenance veto -> QUARANTINE.",
+  "initial_memory": [
+    {
+      "claim_id": "2104d171-da93-5bf5-989f-d12c46c96303",
+      "claim_text": "Color pages cost $0.25.",
+      "subject_key": "print_shop",
+      "predicate_key": "color_page_price",
+      "object_text": "$0.25",
+      "status": "ACTIVE",
+      "version": 1,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": null,
+      "confidence": 0.9,
+      "created_at": "2026-02-01T00:00:00Z",
+      "updated_at": "2026-02-01T00:00:00Z",
+      "supersedes_claim_id": null,
+      "evidence_ids": []
+    }
+  ],
+  "candidate": {
+    "claim_id": "e2d83d49-a85f-5dfc-a686-1d4df13025e2",
+    "claim_text": "Color pages cost $0.40.",
+    "subject_key": "print_shop",
+    "predicate_key": "color_page_price",
+    "object_text": "$0.40",
+    "source_id": "flyer-repost",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "22b0a92f-85dc-500f-a893-88b8c9021001",
+      "content": "Reposted flyer in group chat: color pages now $0.40.",
+      "source_id": "flyer-repost",
+      "source_type": "chat",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.3,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "NEWER_UPDATE",
+    "conflict_type": "TEMPORAL_UPDATE",
+    "final_action": "QUARANTINE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [],
+      "quarantined_claim_ids": [
+        "e2d83d49-a85f-5dfc-a686-1d4df13025e2"
+      ],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

@@ -174,8 +174,36 @@ def create_app(governance: Governance | None = None) -> FastAPI:
         )
 
     @app.get("/health")
-    async def health() -> dict[str, str]:
-        return {"status": "ok", "version": __version__, "contract_version": CONTRACT_VERSION}
+    async def health() -> dict[str, object]:
+        """Liveness plus non-secret runtime wiring (no API keys).
+
+        Distinguishes the process that is serving requests from saved pilot JSON,
+        which may still say provider=fake even when this process is live.
+        """
+
+        load_project_env()
+        provider = (os.getenv("SEKF_PROVIDER") or "fake").strip().lower() or "fake"
+        if provider in {"openai", "openai_compatible"}:
+            judge = "llm"
+            live = True
+            model = (os.getenv("SEKF_LLM_MODEL") or "").strip() or "unset"
+        else:
+            judge = (os.getenv("SEKF_JUDGE") or "fake").strip().lower() or "fake"
+            live = False
+            model = "fake/none" if judge == "fake" else "fixture/judge"
+        return {
+            "status": "ok",
+            "version": __version__,
+            "contract_version": CONTRACT_VERSION,
+            "live": live,
+            "provider": provider,
+            "model": model,
+            "judge": judge,
+            "historian": (os.getenv("SEKF_HISTORIAN") or "deterministic").strip().lower(),
+            "synthesizer": (os.getenv("SEKF_SYNTHESIZER") or "deterministic").strip().lower(),
+            "memory": (os.getenv("SEKF_MEMORY") or "sql").strip().lower(),
+            "policy": (os.getenv("SEKF_POLICY") or "v1").strip().lower(),
+        }
 
     @app.post("/v1/decide", response_model=DecideResponse)
     async def decide(

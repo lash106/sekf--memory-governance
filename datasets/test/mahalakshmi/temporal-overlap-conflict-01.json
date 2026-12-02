@@ -1,0 +1,77 @@
+{
+  "case_id": "temporal-overlap-conflict-01",
+  "category": "overlapping_temporal_conflict",
+  "split": "test",
+  "annotators": [
+    "Mahalakshmi Rajkumar"
+  ],
+  "annotation_notes": "Overlapping validity windows with conflicting values: QUARANTINE.",
+  "initial_memory": [
+    {
+      "claim_id": "9acde927-42d1-5b5b-96ea-d7c7cc22c547",
+      "claim_text": "Quiet hours end at 08:00.",
+      "subject_key": "dorm",
+      "predicate_key": "quiet_hours_end",
+      "object_text": "08:00",
+      "status": "ACTIVE",
+      "version": 1,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": "2026-12-31T00:00:00Z",
+      "confidence": 0.9,
+      "created_at": "2026-02-01T00:00:00Z",
+      "updated_at": "2026-02-01T00:00:00Z",
+      "supersedes_claim_id": null,
+      "evidence_ids": []
+    }
+  ],
+  "candidate": {
+    "claim_id": "05761c15-c2a3-5a66-8a5f-70add013962d",
+    "claim_text": "Quiet hours end at 07:00.",
+    "subject_key": "dorm",
+    "predicate_key": "quiet_hours_end",
+    "object_text": "07:00",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-09-01T00:00:00Z",
+    "valid_to": "2026-12-31T00:00:00Z",
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "b63d1c86-a014-53db-91f9-9427fc62308d",
+      "content": "Housing handbook draft cites quiet hours ending 07:00 for fall.",
+      "source_id": "housing-draft",
+      "source_type": "web_page",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.7,
+      "metadata": {}
+    },
+    {
+      "evidence_id": "08f72b1d-41b4-51c0-9772-1de21b113a00",
+      "content": "Older housing FAQ still says quiet hours end 08:00 through December.",
+      "source_id": "housing-faq",
+      "source_type": "web_page",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.7,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "MIXED_EVIDENCE",
+    "temporal_relation": "OVERLAPPING_VALIDITY",
+    "conflict_type": "SOURCE_CONFLICT",
+    "final_action": "QUARANTINE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [],
+      "quarantined_claim_ids": [
+        "05761c15-c2a3-5a66-8a5f-70add013962d"
+      ],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "judge-supported-new-07",
+  "category": "supported_new_claim",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla"
+  ],
+  "annotation_notes": "Clear official support for new overnight parking: PROMOTE.",
+  "initial_memory": [],
+  "candidate": {
+    "claim_id": "6dd022e2-5d14-557f-8663-dd677053d1cc",
+    "claim_text": "The overnight parking is value-7.",
+    "subject_key": "parking",
+    "predicate_key": "overnight_rule",
+    "object_text": "value-7",
+    "source_id": "notice-board",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "f1a1fdf8-bf16-50bb-ab29-d76756b190ef",
+      "content": "Official notice: overnight parking is value-7.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "NO_RELATED_CLAIM",
+    "conflict_type": "NONE",
+    "final_action": "PROMOTE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [
+        "6dd022e2-5d14-557f-8663-dd677053d1cc"
+      ],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

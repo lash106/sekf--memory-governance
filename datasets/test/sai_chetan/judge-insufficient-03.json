@@ -1,0 +1,48 @@
+{
+  "case_id": "judge-insufficient-03",
+  "category": "insufficient_evidence",
+  "split": "test",
+  "annotators": [
+    "Sai Chetan Muppalla"
+  ],
+  "annotation_notes": "Vague evidence without the claimed value: KEEP_EPISODIC.",
+  "initial_memory": [],
+  "candidate": {
+    "claim_id": "e3646374-b395-563e-9c41-f42c6b000cb1",
+    "claim_text": "Info desk phone is 555-0103.",
+    "subject_key": "info_desk",
+    "predicate_key": "phone",
+    "object_text": "555-0103",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "ea591915-191b-5205-89bf-c04f865c4dd9",
+      "content": "Someone mentioned the info desk phone changed recently.",
+      "source_id": "rumor",
+      "source_type": "chat",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.5,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "INSUFFICIENT_EVIDENCE",
+    "temporal_relation": "NO_RELATED_CLAIM",
+    "conflict_type": "NONE",
+    "final_action": "KEEP_EPISODIC",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

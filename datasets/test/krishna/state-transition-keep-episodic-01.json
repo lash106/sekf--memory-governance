@@ -1,0 +1,65 @@
+{
+  "case_id": "state-transition-keep-episodic-01",
+  "category": "state_transition_keep_episodic",
+  "split": "test",
+  "annotators": [
+    "Krishna Panjiyar"
+  ],
+  "annotation_notes": "Hedged rumor does not assert the value: KEEP_EPISODIC (guide A2).",
+  "initial_memory": [
+    {
+      "claim_id": "835cc2e9-ee79-509f-85bf-f4223aca5353",
+      "claim_text": "The last campus bus departs at 22:30.",
+      "subject_key": "bus",
+      "predicate_key": "last_departure",
+      "object_text": "22:30",
+      "status": "ACTIVE",
+      "version": 1,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": null,
+      "confidence": 0.9,
+      "created_at": "2026-02-01T00:00:00Z",
+      "updated_at": "2026-02-01T00:00:00Z",
+      "supersedes_claim_id": null,
+      "evidence_ids": []
+    }
+  ],
+  "candidate": {
+    "claim_id": "f2d3cd4e-3257-52d1-98bc-5f429905d50b",
+    "claim_text": "The last campus bus departs at 23:00.",
+    "subject_key": "bus",
+    "predicate_key": "last_departure",
+    "object_text": "23:00",
+    "source_id": "hallway",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "b1a3e170-ba5c-5998-98bb-1a13f6c232ec",
+      "content": "someone said maybe the last bus is 23:00 now?",
+      "source_id": "hallway",
+      "source_type": "chat",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.2,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "INSUFFICIENT_EVIDENCE",
+    "temporal_relation": "NEWER_UPDATE",
+    "conflict_type": "TEMPORAL_UPDATE",
+    "final_action": "KEEP_EPISODIC",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "policy-supported-new-01",
+  "category": "supported_new_claim",
+  "split": "test",
+  "annotators": [
+    "Shailen Sutradhar"
+  ],
+  "annotation_notes": "Strong support, empty memory: policy PROMOTE path.",
+  "initial_memory": [],
+  "candidate": {
+    "claim_id": "8d5f5086-7b8a-5e4f-b3e5-0519d6c7f7df",
+    "claim_text": "Campus tours run Tue-Thu.",
+    "subject_key": "admissions",
+    "predicate_key": "tour_days",
+    "object_text": "Tue-Thu",
+    "source_id": "student-chat",
+    "observed_at": "2026-11-15T18:00:00Z",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_to": null,
+    "extractor_confidence": 0.9,
+    "metadata": {}
+  },
+  "evidence": [
+    {
+      "evidence_id": "81479059-0bd8-5a25-9237-a05736ba3f4f",
+      "content": "Admissions site: campus tours run Tue-Thu.",
+      "source_id": "official-schedule",
+      "source_type": "official_document",
+      "published_at": "2026-10-28T00:00:00Z",
+      "retrieved_at": "2026-11-15T18:00:00Z",
+      "reliability": 0.95,
+      "metadata": {}
+    }
+  ],
+  "gold": {
+    "judge_label": "SUPPORTED",
+    "temporal_relation": "NO_RELATED_CLAIM",
+    "conflict_type": "NONE",
+    "final_action": "PROMOTE",
+    "expected_memory_delta": {
+      "superseded_claim_ids": [],
+      "new_active_claim_ids": [
+        "8d5f5086-7b8a-5e4f-b3e5-0519d6c7f7df"
+      ],
+      "quarantined_claim_ids": [],
+      "rejected_claim_ids": [],
+      "attached_evidence_ids": []
+    }
+  }
+}
